@@ -6,7 +6,7 @@ export const profile = {
   role: 'Flutter Developer',
   location: 'Surat, Gujarat, India',
   email: 'jpadsala.developer@gmail.com',
-  resume: '/Jay%20Padsala%20Senior%20Flutter%20Developer.pdf',
+  resume: '/jay-padsala-resume.pdf',
   links: {
     linkedin: 'https://linkedin.com/in/jay-padsala',
     github: '', // add your GitHub profile URL to show the link
