@@ -12,6 +12,13 @@ const {
   description = `${profile.name} is a Flutter developer in ${profile.location} with 4+ years building and releasing iOS and Android apps.`,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// Cloudflare Web Analytics site token (Cloudflare dashboard → Web Analytics →
+// your site → "Manage site" → the token in the JS snippet). Empty = disabled.
+// It is public by design: it ships in every visitor's page source.
+const cfBeaconToken = '';
+// Only count real visits on the deployed site, not local `npm run dev` sessions.
+const loadAnalytics = import.meta.env.PROD && cfBeaconToken !== '';
 ---
 
 <!doctype html>
@@ -31,6 +38,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
+    {loadAnalytics && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfBeaconToken })}
+      ></script>
+    )}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
