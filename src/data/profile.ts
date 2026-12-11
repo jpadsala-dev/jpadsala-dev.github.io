@@ -7,7 +7,6 @@ export const profile = {
   location: 'Surat, Gujarat, India',
   email: 'jpadsala.developer@gmail.com',
   resume: '/Jay%20Padsala%20Senior%20Flutter%20Developer.pdf',
-  resumeFileName: 'Jay Padsala Senior Flutter Developer.pdf', // name the browser saves it as
   links: {
     linkedin: 'https://linkedin.com/in/jay-padsala',
     github: '', // add your GitHub profile URL to show the link
@@ -96,7 +95,7 @@ export type Job = {
 
 export const experience: Job[] = [
   {
-    role: 'Senior Flutter Developer',
+    role: 'Flutter Developer',
     company: 'Kmphitech LLP',
     dates: 'Mar 2024 – Present',
     place: 'Surat, Gujarat',
@@ -118,7 +117,7 @@ export const experience: Job[] = [
     companyWorkMore: '15+ more',
   },
   {
-    role: 'Senior Flutter Developer',
+    role: 'Flutter Developer',
     company: 'CodeInfosys',
     dates: 'Dec 2022 – Feb 2024',
     place: 'Surat, Gujarat',
