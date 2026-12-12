@@ -39,7 +39,8 @@ export const clientWork: ClientApp[] = [
     name: 'Flient',
     kind: 'IoT smart lock app',
     stack: ['Flutter', 'TTLock SDK', 'Bluetooth (BLE)', 'NFC', 'Biometrics'],
-    summary: 'A custom-branded smart lock app for a partner ecosystem. 1K+ Google Play downloads.',
+    summary: 'A custom-branded smart lock app for a partner ecosystem.',
+    figures: '1K+ Google Play downloads',
     role: 'Developed the app independently: native SDK integration, REST APIs, feature delivery and debugging.',
     highlights: [
       'Bluetooth lock control, digital key sharing and access records through the TTLock native SDK.',
@@ -71,7 +72,8 @@ export const clientWork: ClientApp[] = [
     kind: 'Christian radio & sermon streaming app',
     stack: ['Flutter', 'Cloud Firestore', 'RxDart'],
     summary:
-      'Official app of Misión Cristiana Elim, El Salvador — streams the church\'s live radio stations and recorded sermons, with background audio across multiple tracks. 10K+ downloads on Google Play and 5.0/5 on the App Store (23 ratings, US).',
+      'Official app of Misión Cristiana Elim, El Salvador — streams the church\'s live radio stations and recorded sermons, with background audio across multiple tracks.',
+    figures: '10K+ Google Play downloads · 5.0 / 5 on the App Store (23 ratings, US)',
     role: 'Built the player and the content backend.',
     highlights: [
       'Background audio playback across multiple tracks.',
@@ -87,7 +89,8 @@ export const clientWork: ClientApp[] = [
     kind: 'Insider trading tracker',
     stack: ['Flutter'],
     summary:
-      'Sentinelle: Bourse & Insiders shows what widely followed insiders and investors are buying and selling: members of the US Congress, major investors and fund managers (13F filings), and executives of listed companies (SEC Form 4). Portfolio views show allocation by stock, each transaction, cumulative performance and full transaction history, with alerts when a new trade is reported. 1K+ Google Play downloads.',
+      'Sentinelle: Bourse & Insiders shows what widely followed insiders and investors are buying and selling: members of the US Congress, major investors and fund managers (13F filings), and executives of listed companies (SEC Form 4). Portfolio views show allocation by stock, each transaction, cumulative performance and full transaction history, with alerts when a new trade is reported.',
+    figures: '1K+ Google Play downloads',
     role: 'Built the Flutter app.',
     highlights: ['Transaction history.', 'Portfolio movement views.', 'Market data.'],
     playStore: 'https://play.google.com/store/apps/details?id=com.sentinellemobile.app',
