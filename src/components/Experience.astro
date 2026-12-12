@@ -32,7 +32,13 @@ import { experience, education } from '../data/profile';
                   <p class="work-label">Company &amp; client apps I worked on at {j.company}</p>
                   <ul class="chips">
                     {j.companyWork.map((w) => <li>{w}</li>)}
-                    {j.companyWorkMore && <li class="more">{j.companyWorkMore}</li>}
+                    {j.companyWorkMore && (
+                      <li class="more">
+                        <a href="/client-work/" aria-label={`${j.companyWorkMore} company and client apps, open the case studies`}>
+                          {j.companyWorkMore}
+                        </a>
+                      </li>
+                    )}
                   </ul>
                   <a class="case-link" href="/client-work/">
                     Read the case studies <Icon name="arrow-right" size={18} />
@@ -73,9 +79,17 @@ import { experience, education } from '../data/profile';
   .work-label { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--on-forest-muted); }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .chips li { padding: 8px 14px; border-radius: var(--r-control); background: rgba(159, 232, 112, 0.12); color: var(--on-forest); font-size: 14px; font-weight: 500; }
+  .chips li.more { padding: 0; }
+  .chips li.more a {
+    display: inline-flex; align-items: center; padding: 8px 14px;
+    color: inherit; text-decoration: none; border-radius: inherit;
+  }
+  .chips li.more a:hover { background: rgba(159, 232, 112, 0.16); }
   .case-link {
     display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px;
     color: var(--accent-lime); font-weight: 600; text-underline-offset: 4px;
   }
   .chips li.more { background: transparent; box-shadow: inset 0 0 0 1px rgba(159, 232, 112, 0.45); color: var(--accent-lime); font-weight: 600; }
+  .chips li.more:focus-within { outline: 3px solid var(--accent-lime); outline-offset: 3px; }
+  .chips li.more a:focus-visible { outline: none; }
 </style>
