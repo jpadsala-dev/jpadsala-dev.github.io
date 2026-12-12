@@ -8,10 +8,13 @@ export type ClientApp = {
   id: string;
   name: string;
   kind: string; // what the app is, a few words
-  stack: string[];
   summary: string; // one or two sentences
-  role: string; // what I owned on it
-  highlights: string[];
+  /** Omit when role or stack isn't confirmed. */
+  stack?: string[];
+  role?: string;
+  highlights?: string[];
+  /** Downloads, ratings, or other published figures. */
+  figures?: string;
   playStore?: string;
   appStore?: string;
 };
@@ -36,7 +39,7 @@ export const clientWork: ClientApp[] = [
     name: 'Flient',
     kind: 'IoT smart lock app',
     stack: ['Flutter', 'TTLock SDK', 'Bluetooth (BLE)', 'NFC', 'Biometrics'],
-    summary: 'A custom-branded smart lock app for a partner ecosystem.',
+    summary: 'A custom-branded smart lock app for a partner ecosystem. 1K+ Google Play downloads.',
     role: 'Developed the app independently: native SDK integration, REST APIs, feature delivery and debugging.',
     highlights: [
       'Bluetooth lock control, digital key sharing and access records through the TTLock native SDK.',
@@ -72,7 +75,7 @@ export const clientWork: ClientApp[] = [
     role: 'Built the player and the content backend.',
     highlights: [
       'Background audio playback across multiple tracks.',
-      'A Firestore content backend, so new stations and sermons go live without an app update.',
+      'A Firestore content backend, so new stations and sermons go live without an app release.',
       'RxDart to manage audio playback and real-time data streams together.',
     ],
     playStore: 'https://play.google.com/store/apps/details?id=com.radios.elim.app',
@@ -84,17 +87,26 @@ export const clientWork: ClientApp[] = [
     kind: 'Insider trading tracker',
     stack: ['Flutter'],
     summary:
-      'A finance app that tracks publicly reported stock trades by executives, investors and political figures, from official filings (SEC Form 4).',
+      'Sentinelle: Bourse & Insiders shows what widely followed insiders and investors are buying and selling: members of the US Congress, major investors and fund managers (13F filings), and executives of listed companies (SEC Form 4). Portfolio views show allocation by stock, each transaction, cumulative performance and full transaction history, with alerts when a new trade is reported. 1K+ Google Play downloads.',
     role: 'Built the Flutter app.',
     highlights: ['Transaction history.', 'Portfolio movement views.', 'Market data.'],
     playStore: 'https://play.google.com/store/apps/details?id=com.sentinellemobile.app',
     appStore: 'https://apps.apple.com/in/app/sentinelle-bourse-insiders/id6769673763',
   },
+  {
+    id: 'la-dolce-vita',
+    name: 'La Dolce Vita',
+    kind: 'Venue listing & booking platform, Dubai',
+    summary:
+      'Connects users in Dubai with high-end restaurants, bars, beach clubs and exclusive events, including invite-only events and VIP perks.',
+    figures: '5K+ Google Play downloads · 4.8 / 5 on the App Store (378 ratings)',
+    playStore: 'https://play.google.com/store/apps/details?id=com.app.la.dolce.vita',
+    appStore: 'https://apps.apple.com/ae/app/la-dolce-vita-entertainment/id6736381829',
+  },
 ];
 
 /** Smaller apps, listed by name only. */
 export const otherClientWork: { name: string; kind: string }[] = [
-  { name: 'La Dolce Vita', kind: 'Venue listing and booking platform in Dubai' },
   { name: 'AI support chatbot', kind: 'AI-powered customer support app' },
   { name: 'Twitch scheduler', kind: 'Stream schedule manager with Twitch sign-in' },
 ];

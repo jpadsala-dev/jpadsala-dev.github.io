@@ -15,11 +15,11 @@ const projectMail = `mailto:${profile.email}?subject=${encodeURIComponent('Proje
     </p>
 
     <div class="paths">
-      <article class="path" aria-labelledby="path-role">
+      <article class="path path-primary" aria-labelledby="path-role">
         <h3 id="path-role">Hiring for a role?</h3>
-        <p class="muted">My resume has the full history: teams, stack and release record.</p>
+        <p>My resume has the full history: teams, stack and release record.</p>
         <div class="path-actions">
-          <a class="btn btn-forest" href={profile.resume} target="_blank" rel="noopener">
+          <a class="btn btn-lime" href={profile.resume} target="_blank" rel="noopener">
             <Icon name="arrow-up-right" size={18} /> View resume
           </a>
           {
@@ -63,23 +63,35 @@ const projectMail = `mailto:${profile.email}?subject=${encodeURIComponent('Proje
 
   .paths {
     display: grid; gap: 16px; margin-top: 44px;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: stretch;
   }
   .path {
     display: flex; flex-direction: column; gap: 12px;
     padding: clamp(24px, 3vw, 36px); border-radius: var(--r-card);
     background: var(--surface-muted);
   }
+  .path-primary {
+    background: var(--surface-forest); color: var(--on-forest);
+    padding: clamp(32px, 4vw, 48px);
+  }
   .path h3 {
     margin: 0; font-family: var(--font-display); font-weight: 900; font-stretch: 80%;
     font-size: clamp(28px, 3vw, 36px); line-height: 1;
   }
+  .path-primary h3 { color: var(--accent-lime); font-size: clamp(36px, 4vw, 56px); }
+  .path-primary p { color: var(--on-forest); max-width: 520px; }
+  .path-primary .btn-glass { background: rgba(159, 232, 112, 0.16); color: var(--accent-lime); }
+  .path-primary .btn-glass:hover { background: rgba(159, 232, 112, 0.28); }
   .path p { margin: 0; font-size: 17px; max-width: 440px; }
   .path-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 16px; }
 
   .direct { margin: 28px 0 0; color: var(--text-secondary); font-size: 16px; }
   .direct a { color: var(--text-primary); font-weight: 600; word-break: break-all; }
 
+  @media (max-width: 860px) {
+    .paths { grid-template-columns: 1fr; }
+  }
   @media (max-width: 520px) {
     .path-actions .btn { flex: 1 1 100%; }
   }

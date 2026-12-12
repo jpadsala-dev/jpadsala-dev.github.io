@@ -1,9 +1,10 @@
-// Personal demo projects ONLY. Employer / client apps belong in profile.ts → experience.
+// Personal demo projects ONLY. Employer / client apps belong in clientWork.ts.
 //
 // Add a project by appending an object below. Each one gets:
-//   • a card in the "Personal projects" section of the home page
+//   • a card in the "Personal work" section of the home page
 //   • its own page at /projects/<slug>
-// While this list is empty, the home page shows an honest "on the way" panel instead.
+// While this list is empty, the home page hides that section (the empty state
+// still lives in Projects.astro). Adding a project shows it again.
 
 export type Project = {
   slug: string; // url-safe, e.g. 'habit-tracker'
@@ -30,3 +31,6 @@ export const projects: Project[] = [
   //   image: '/projects/example-app.png',
   // },
 ];
+
+/** Home page Personal work section. Follows `projects`, so the first demo brings it back. Set this to `true` to show the empty state instead. */
+export const showPersonalWork = projects.length > 0;

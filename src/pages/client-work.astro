@@ -9,7 +9,7 @@ import { profile } from '../data/profile';
 
 <Base
   title="Company & client work — Jay Padsala"
-  description="Case studies of production Flutter apps built for employers and their clients: Shuffleburn, Flient, PickupBuddy, ELIM and Sentinelle."
+  description="Case studies of production Flutter apps built for employers and their clients: Shuffleburn, Flient, PickupBuddy, ELIM, Sentinelle and La Dolce Vita."
 >
   <Nav home={false} />
   <main id="main">
@@ -40,7 +40,9 @@ import { profile } from '../data/profile';
                 <div class="side">
                   <p class="label-md muted">{a.kind}</p>
                   <h2 class="headline-md">{a.name}</h2>
-                  <ul class="chips">{a.stack.map((s) => <li>{s}</li>)}</ul>
+                  {a.stack && a.stack.length > 0 && (
+                    <ul class="chips">{a.stack.map((s) => <li>{s}</li>)}</ul>
+                  )}
                   {(a.playStore || a.appStore) && (
                     <div class="stores">
                       {a.playStore && (
@@ -55,18 +57,21 @@ import { profile } from '../data/profile';
                       )}
                     </div>
                   )}
+                  {a.figures && <p class="figures">{a.figures}</p>}
                 </div>
                 <div class="main">
                   <p class="body-md">{a.summary}</p>
-                  <p class="role"><strong>My part:</strong> {a.role}</p>
-                  <ul class="hl">
-                    {a.highlights.map((h) => (
-                      <li>
-                        <span class="ok"><Icon name="check" size={20} /></span>
-                        {h}
-                      </li>
-                    ))}
-                  </ul>
+                  {a.role && <p class="role"><strong>My part:</strong> {a.role}</p>}
+                  {a.highlights && a.highlights.length > 0 && (
+                    <ul class="hl">
+                      {a.highlights.map((h) => (
+                        <li>
+                          <span class="ok"><Icon name="check" size={20} /></span>
+                          {h}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </li>
             ))
@@ -127,6 +132,7 @@ import { profile } from '../data/profile';
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
   .chips li { padding: 6px 12px; border-radius: var(--r-control); background: var(--glass); font-weight: 600; font-size: 14px; }
   .stores { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .figures { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.45; max-width: 32ch; }
   .hl { margin: 0; padding: 0; list-style: none; }
   .hl li { display: flex; gap: 12px; padding: 14px 0; border-top: 1px solid var(--rule); font-size: 17px; line-height: 1.5; }
   .hl li:first-child { border-top: 0; }

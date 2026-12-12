@@ -3,7 +3,13 @@
 
 export const profile = {
   name: 'Jay Padsala',
+  /** Job title. Always "Flutter Developer" — never a seniority prefix. */
   role: 'Flutter Developer',
+  pageTitle: 'Jay Padsala — Flutter Developer & AI Native Software Developer',
+  description:
+    'Flutter Developer and AI Native Software Developer in Surat, Gujarat, India. 4 years and 15+ live Android and iOS apps, typically an MVP in 3 weeks: the Flutter app, the Node.js / NestJS backend, the API contracts and the store release.',
+  eyebrow: 'Flutter Developer & AI Native Software Developer',
+  tagline: 'Flutter apps and the backends behind them, shipped to both stores.',
   location: 'Surat, Gujarat, India',
   email: 'jpadsala.developer@gmail.com',
   resume: '/jay-padsala-resume.pdf',
@@ -12,13 +18,15 @@ export const profile = {
     github: '', // add your GitHub profile URL to show the link
   },
   intro:
-    '4+ years building iOS and Android apps in Dart. I focus on clean architecture, smooth UI and the unglamorous part: getting builds through review and keeping them crash-free.',
+    'Flutter Developer with 4 years and 15+ live Android and iOS apps, typically delivering an MVP in 3 weeks. As an AI Native Software Developer, I build complete products end to end: the Flutter app, the Node.js / NestJS backend, the API contracts between them and the store release, using Claude Code, Cursor and Codex while I own the specs, architecture and what ships.',
 };
 
 /** Hero "release card" rows. All figures come from the resume. */
 export const releaseCard = {
   platforms: 'iOS + Android',
-  experience: '4+ years',
+  experience: '4 years',
+  // Typical delivery time. Do not attribute this figure to the AI tools.
+  mvp: 'MVP in 3 weeks',
   appsReleased: '15+',
   appsReleasedNote: 'production apps released across company roles',
   crashFree: '99.5%+',
@@ -46,7 +54,7 @@ export const principles = [
   },
   {
     title: 'AI in the loop, judgment at the wheel',
-    body: 'Claude Code, Codex, Cursor and Antigravity speed up implementation and review. I still own the architecture, the API contracts and what ships.',
+    body: 'I build complete products with Claude Code, Cursor, Codex and Antigravity: I write the specs, design the architecture and define the API contracts, direct the AI agents through implementation and code review, and own what ships.',
   },
 ];
 
@@ -66,7 +74,7 @@ export const features: { tag: string; title: string; body: string }[] = [
   { tag: 'Real-time', title: 'Live updates', body: 'Job postings, driver availability and trip status that update on screen the moment they change.' },
   { tag: 'Security', title: 'OAuth 2.0 sign-in', body: 'Google, Apple and Twitch sign-in, with tokens kept in secure storage.' },
   { tag: 'Security', title: 'Roles & multi-user access', body: 'Role-based permissions, multiple users per account and single-session sign-in across devices.' },
-  { tag: 'Media', title: 'Audio players', body: 'Streaming audio that keeps playing in the background, with tracks added remotely without an app update.' },
+  { tag: 'Media', title: 'Audio players', body: 'Streaming audio that keeps playing in the background, with tracks added remotely without an app release.' },
   { tag: 'Media', title: 'Video players', body: 'In-app video playback with player controls built to match the app.' },
   { tag: 'Engagement', title: 'Push notifications', body: 'Firebase Cloud Messaging alerts that bring users back to the right screen.' },
   { tag: 'Engagement', title: 'Deep links', body: 'Links from emails, ads and notifications that open straight to the matching page in the app.' },
@@ -89,7 +97,7 @@ export type Job = {
   bullets: string[];
   /** Apps built for the employer or its clients. Never shown as personal work. */
   companyWork?: string[];
-  /** Trailing summary chip after companyWork, e.g. "15+ more". */
+  /** Trailing summary chip after companyWork, e.g. "and more". */
   companyWorkMore?: string;
 };
 
@@ -114,7 +122,7 @@ export const experience: Job[] = [
       'AI chatbot',
       'Twitch scheduler',
     ],
-    companyWorkMore: '15+ more',
+    companyWorkMore: 'and more',
   },
   {
     role: 'Flutter Developer',

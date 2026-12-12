@@ -1,6 +1,41 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/archivo/standard.css';
 
+/* Metric-matched fallbacks so the webfont swap does not change line breaks.
+   Ratios are advance-width of the real face vs the local face (Impact at Archivo
+   900 / width 75, Arial vs Inter 400, Arial Bold vs Inter 600). */
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Impact');
+  font-weight: 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  size-adjust: 53.71%;
+  ascent-override: 163.47%;
+  descent-override: 39.10%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  font-weight: 100 450;
+  font-style: normal;
+  size-adjust: 106.41%;
+  ascent-override: 91.04%;
+  descent-override: 22.67%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial Bold');
+  font-weight: 451 900;
+  font-style: normal;
+  size-adjust: 100.96%;
+  ascent-override: 95.95%;
+  descent-override: 23.89%;
+  line-gap-override: 0%;
+}
+
 /* ── Tokens: Wise design.md (superdesign.dev) ─────────────────────────────── */
 :root {
   /* surfaces */
@@ -47,8 +82,8 @@
   --rule-forest: rgba(159, 232, 112, 0.22);
 
   /* type */
-  --font-display: 'Archivo Variable', 'Arial Black', sans-serif; /* stands in for Wise Sans */
-  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Archivo Variable', 'Archivo Fallback', sans-serif; /* stands in for Wise Sans */
+  --font-body: 'Inter Variable', 'Inter Fallback', sans-serif;
   --font-legal: 'Times New Roman', Times, serif;
 
   /* spacing & radius */
@@ -79,6 +114,7 @@ body {
   font-family: var(--font-body);
   font-size: 18px;
   line-height: 1.4;
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }

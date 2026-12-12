@@ -9,13 +9,17 @@ import Features from '../components/Features.astro';
 import Stack from '../components/Stack.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+import { showPersonalWork } from '../data/projects';
+
+// Personal work stays unmounted until showPersonalWork is true. Projects.astro
+// still contains the section, including the empty state, so it can come back.
 ---
 
 <Base>
   <Nav />
   <main id="main">
     <Hero />
-    <Projects />
+    {showPersonalWork && <Projects />}
     <Approach />
     <Experience />
     <Features />

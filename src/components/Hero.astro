@@ -8,6 +8,8 @@ import { profile, releaseCard as rc, skillRail } from '../data/profile';
   <!-- Decorative looping background (public/media/hero-bg.*). Started by script below unless reduced motion is on. -->
   <video
     class="hero-bg"
+    width="1920"
+    height="1080"
     muted
     loop
     playsinline
@@ -22,9 +24,9 @@ import { profile, releaseCard as rc, skillRail } from '../data/profile';
 
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="label-md where">{profile.role} · {profile.location}</p>
+      <p class="label-md where">{profile.eyebrow} · {profile.location}</p>
       <h1 id="hero-title" class="display-lg">{profile.name}</h1>
-      <p class="tagline">Flutter apps, shipped to both stores.</p>
+      <p class="tagline">{profile.tagline}</p>
       <p class="body-md lead">{profile.intro}</p>
       <div class="ctas">
         <a class="btn btn-forest" href="#experience">See my experience <Icon name="arrow-right" size={18} /></a>
@@ -49,6 +51,13 @@ import { profile, releaseCard as rc, skillRail } from '../data/profile';
           <span class="row-num">{rc.appsReleased}</span>
         </div>
         <span class="row-note">{rc.appsReleasedNote}</span>
+      </div>
+
+      <div class="row field">
+        <div>
+          <span class="row-label">Typical delivery</span>
+          <span class="row-value">{rc.mvp}</span>
+        </div>
       </div>
 
       <div class="banner">
@@ -103,6 +112,9 @@ import { profile, releaseCard as rc, skillRail } from '../data/profile';
   // The card keeps its place in the layout; the video follows it. Stacked layouts keep the plain cover fit.
   const hero = document.querySelector<HTMLElement>('.hero');
   const card = document.querySelector<HTMLElement>('.hero .card');
+  // CSS anchors place the phone on the first frame. This script only runs where anchors are missing,
+  // and the video stays hidden until .is-framed so the move is not a layout shift.
+  const anchorFramed = CSS.supports('anchor-name: --glance') && CSS.supports('top: anchor(top)');
   const VIDEO = { w: 1920, h: 1080 };
   // Phone's screen area inside the outline, in video pixels. The outline's stroke runs x 1293–1686,
   // y 153–926 with ~58px corner radius; the screen sits 20px inside it, so r = 58 − 20 keeps the corners concentric.
@@ -126,7 +138,7 @@ import { profile, releaseCard as rc, skillRail } from '../data/profile';
     video.style.top = `${c.top - h.top - SCREEN.y * s}px`;
     card.style.setProperty('--screen-r', `${SCREEN.r * s}px`);
   };
-  if (hero && card) {
+  if (!anchorFramed && hero && card) {
     new ResizeObserver(frame).observe(hero);
     new ResizeObserver(frame).observe(card);
     wide.addEventListener('change', frame);
@@ -158,7 +170,7 @@ import { profile, releaseCard as rc, skillRail } from '../data/profile';
     margin: 24px 0 0; font-size: clamp(22px, 2.4vw, 30px); font-weight: 600;
     line-height: 1.2; letter-spacing: -0.01em;
   }
-  .lead { margin: 16px 0 0; max-width: 540px; color: var(--hero-ink-soft); }
+  .lead { margin: 16px 0 0; max-width: 38rem; color: var(--hero-ink-soft); }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 
   /* calculator-style panel: flat, white, inset-hairline rows */
@@ -222,10 +234,18 @@ import { profile, releaseCard as rc, skillRail } from '../data/profile';
   @media (min-width: 360px) {
     .card {
       flex: none; width: clamp(320px, 18vw, 340px);
-      aspect-ratio: 353 / 694; /* the phone screen's proportions in the video (20px inside the outline) */
+      /* Locked to the phone screen so font swap and the extra row can't resize the card. */
+      height: calc(clamp(320px, 18vw, 340px) * 694 / 353);
+      aspect-ratio: 353 / 694;
+      min-height: 0;
+      overflow: hidden;
       border-radius: var(--screen-r, 34px);
       padding: 20px 18px;
+      anchor-name: --glance;
     }
+    /* Without anchors the script frames the video; keep it invisible until that class lands. */
+    :global(html.no-anchor) .hero-bg { visibility: hidden; }
+    :global(html.no-anchor) .hero.is-framed .hero-bg { visibility: visible; }
     .row { padding: 12px 14px; gap: 10px; }
     .row:first-child .row-value { white-space: nowrap; } /* keep "iOS + Android" on one line */
     .row-note { display: none; } /* too narrow for the side note inside the phone */
@@ -237,6 +257,22 @@ import { profile, releaseCard as rc, skillRail } from '../data/profile';
       -webkit-mask-composite: source-in;
               mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent);
               mask-composite: intersect;
+    }
+    /* Same geometry as the script (SCREEN), resolved during first layout so the video does not jump. */
+    @supports (anchor-name: --glance) {
+      .hero-bg {
+        position-anchor: --glance;
+        inset: auto;
+        object-fit: fill;
+        width: calc(anchor-size(--glance width) * 1920 / 353);
+        height: calc(anchor-size(--glance width) * 1080 / 353);
+        left: calc(anchor(--glance left) - anchor-size(--glance width) * 1313 / 353);
+        top: calc(anchor(--glance top) - anchor-size(--glance width) * 212 / 353);
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent);
+        -webkit-mask-composite: source-in;
+                mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent);
+                mask-composite: intersect;
+      }
     }
   }
   /* Side by side from 1024px. */
