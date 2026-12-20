@@ -24,7 +24,9 @@ const links = [
     <section class="head">
       <div class="wrap">
         <a class="back label-md" href={projectDetailPage.backLink.href}>{projectDetailPage.backLink.label}</a>
-        <p class="label-md meta">{p.year} · {projectDetailPage.metaCategory}</p>
+        <p class="label-md meta">
+          {p.year} · {projectDetailPage.metaCategory}{p.role ? ` · ${p.role}` : ''}
+        </p>
         <h1 class="display-lg">{p.title}</h1>
         <p class="body-md lead">{p.tagline}</p>
         {
@@ -43,7 +45,15 @@ const links = [
 
     <section class="section">
       <div class="wrap body">
-        {p.image && <img class="shot" src={p.image} alt={`${projectDetailPage.screenshotAltPrefix}${p.title}`} />}
+        {
+          p.image && (
+            <img
+              class="shot"
+              src={p.image}
+              alt={p.imageAlt ?? `${projectDetailPage.screenshotAltPrefix}${p.title}`}
+            />
+          )
+        }
         <div class="cols">
           <div class="main">
             <h2 class="title">{projectDetailPage.aboutHeading}</h2>
@@ -69,6 +79,18 @@ const links = [
             <ul class="chips">{p.stack.map((s) => <li>{s}</li>)}</ul>
           </aside>
         </div>
+        {
+          p.gallery && p.gallery.length > 0 && (
+            <div class="gallery">
+              <h2 class="title">{projectDetailPage.caseStudyHeading}</h2>
+              <div class="slides">
+                {p.gallery.map((slide) => (
+                  <img class="slide" src={slide.src} alt={slide.alt} loading="lazy" />
+                ))}
+              </div>
+            </div>
+          )
+        }
       </div>
     </section>
   </main>
@@ -93,4 +115,8 @@ const links = [
   .ok { color: var(--accent-positive); flex: none; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .chips li { padding: 8px 14px; border-radius: var(--r-control); background: var(--glass); font-weight: 600; font-size: 15px; }
+  .gallery { margin-top: clamp(56px, 7vw, 88px); }
+  .gallery .title { margin: 0 0 24px; }
+  .slides { display: grid; gap: clamp(20px, 3vw, 32px); }
+  .slide { width: 100%; height: auto; border-radius: var(--r-card); box-shadow: var(--hairline); }
 </style>

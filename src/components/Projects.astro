@@ -29,7 +29,7 @@ import { projectsSection } from '../data/projects';
           {projectsSection.items.map((p) => (
             <li class="card">
               {p.image ? (
-                <img src={p.image} alt="" loading="lazy" />
+                <img src={p.image} alt={p.imageAlt ?? `${p.title} preview`} loading="lazy" />
               ) : (
                 <div class="media" aria-hidden="true">
                   <span class="monogram">{p.title.slice(0, 1)}</span>
@@ -72,7 +72,7 @@ import { projectsSection } from '../data/projects';
     border-radius: var(--r-card); box-shadow: var(--hairline); background: var(--card-bg);
   }
   .card img, .media {
-    aspect-ratio: 16 / 10; width: 100%; height: auto; object-fit: cover;
+    aspect-ratio: 4 / 3; width: 100%; height: auto; object-fit: cover;
     border-radius: 18px; margin-bottom: 12px; box-shadow: var(--hairline);
   }
   .media {
