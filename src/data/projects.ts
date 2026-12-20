@@ -17,7 +17,7 @@ export type Project = {
   tagline: string; // one sentence for the card
   summary: string; // a short paragraph for the project page
   role?: string;
-  stack: string[]; // e.g. ['Flutter', 'Riverpod', 'Drift']
+  stack: string[]; // e.g. ['Flutter', 'BLoC', 'Drift']
   highlights: string[]; // what was interesting / hard, one line each
   year: string;
   links?: { source?: string; demo?: string; playStore?: string; appStore?: string };
@@ -35,7 +35,7 @@ export const projects: Project[] = [
     summary:
       'A concept app for planning multi-stop scenic rail trips, designed with a full product flow and a custom design system inspired by departure boards and paper tickets. Covers flexible-date fare search, a drag-to-reorder itinerary, live ticket and platform status, group cost splitting, and offline rerouting when a train is delayed or signal drops.',
     role: 'Flutter Developer',
-    stack: ['Flutter', 'Riverpod', 'GoRouter', 'NestJS', 'PostgreSQL', 'Offline Sync'],
+    stack: ['Flutter', 'BLoC', 'GoRouter', 'NestJS', 'PostgreSQL', 'Offline Sync'],
     highlights: [
       'Flexible-date fare grid and drag-to-reorder timeline combining rail legs, stays, and experiences',
       'Live ticket and platform status with offline-ready tickets and delay rerouting when signal drops',
@@ -68,7 +68,7 @@ export const projects: Project[] = [
     summary:
       "A concept local marketplace for buying and selling pre-loved furniture. Size-aware search filters out pieces that will not clear the buyer's doorway or lift, paired with condition reports, structured offers and counter-offers, photo-assisted listing creation, and tracked van handover with escrow payment.",
     role: 'Flutter Developer',
-    stack: ['Flutter', 'Riverpod', 'GoRouter', 'NestJS', 'PostgreSQL', 'PostGIS', 'WebSockets'],
+    stack: ['Flutter', 'BLoC', 'GoRouter', 'NestJS', 'PostgreSQL', 'PostGIS', 'WebSockets'],
     highlights: [
       'Size-aware search that checks doorway and lift clearance before showing listings',
       'Structured offers and counter-offers with nearby price bands and 24-hour expiry',
@@ -101,7 +101,7 @@ export const projects: Project[] = [
     summary:
       'A concept fitness app that adapts each strength session to how the lifter feels that day. Users complete a quick readiness check-in, receive an adjusted workout with clear reasons for every change, flag pain for safe exercise swaps, log sets offline, and have their week reshuffled automatically after a missed day.',
     role: 'Flutter Developer',
-    stack: ['Flutter', 'Riverpod', 'Drift', 'NestJS', 'PostgreSQL', 'HealthKit'],
+    stack: ['Flutter', 'BLoC', 'Drift', 'NestJS', 'PostgreSQL', 'HealthKit'],
     highlights: [
       '20-second readiness check-in that adapts volume, load, or movements and explains every adjustment',
       'Pain-flag workflow that swaps irritating exercises safely and offline-first set logging via Drift',
