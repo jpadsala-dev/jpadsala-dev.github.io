@@ -1,21 +1,21 @@
 ---
 import Icon from './Icon.astro';
-import { experience, education } from '../data/profile';
+import { experienceSection } from '../data/profile';
 ---
 
 <section id="experience" class="section forest" aria-labelledby="experience-title">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow label-md">Experience</span>
-        <h2 id="experience-title" class="headline-md">Four years, four teams</h2>
+        <span class="eyebrow label-md">{experienceSection.eyebrow}</span>
+        <h2 id="experience-title" class="headline-md">{experienceSection.title}</h2>
       </div>
-      <p class="body-md">From intern to owning the release pipeline for 15+ production apps.</p>
+      <p class="body-md">{experienceSection.lead}</p>
     </div>
 
     <ol class="jobs">
       {
-        experience.map((j) => (
+        experienceSection.jobs.map((j) => (
           <li class="job">
             <div class="meta label-md">
               <span>{j.dates}</span>
@@ -29,19 +29,19 @@ import { experience, education } from '../data/profile';
               </ul>
               {j.companyWork && (
                 <div class="work">
-                  <p class="work-label">Company &amp; client apps I worked on at {j.company}</p>
+                  <p class="work-label">{experienceSection.companyWorkLabelPrefix}{j.company}</p>
                   <ul class="chips">
                     {j.companyWork.map((w) => <li>{w}</li>)}
                     {j.companyWorkMore && (
                       <li class="more">
-                        <a href="/client-work/" aria-label={`${j.companyWorkMore} company and client apps, open the case studies`}>
+                        <a href={experienceSection.caseStudiesLink.href} aria-label={`${j.companyWorkMore}${experienceSection.companyWorkMoreAriaSuffix}`}>
                           {j.companyWorkMore}
                         </a>
                       </li>
                     )}
                   </ul>
-                  <a class="case-link" href="/client-work/">
-                    Read the case studies <Icon name="arrow-right" size={18} />
+                  <a class="case-link" href={experienceSection.caseStudiesLink.href}>
+                    {experienceSection.caseStudiesLink.label} <Icon name="arrow-right" size={18} />
                   </a>
                 </div>
               )}
@@ -50,10 +50,10 @@ import { experience, education } from '../data/profile';
         ))
       }
       <li class="job">
-        <div class="meta label-md"><span>{education.dates}</span><span>Education</span></div>
+        <div class="meta label-md"><span>{experienceSection.education.dates}</span><span>{experienceSection.educationLabel}</span></div>
         <div class="body">
-          <h3 class="title">{education.degree}</h3>
-          <p class="company">{education.school}</p>
+          <h3 class="title">{experienceSection.education.degree}</h3>
+          <p class="company">{experienceSection.education.school}</p>
         </div>
       </li>
     </ol>

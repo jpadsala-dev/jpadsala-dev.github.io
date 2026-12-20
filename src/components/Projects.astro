@@ -1,45 +1,39 @@
 ---
 import Icon from './Icon.astro';
-import { projects } from '../data/projects';
+import { projectsSection } from '../data/projects';
 ---
 
 <section id="work" class="section" aria-labelledby="work-title">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow label-md">Concept work</span>
-        <h2 id="work-title" class="headline-md">Selected concepts &amp; prototypes</h2>
+        <span class="eyebrow label-md">{projectsSection.eyebrow}</span>
+        <h2 id="work-title" class="headline-md">{projectsSection.title}</h2>
       </div>
-      <p class="body-md muted">
-        Product concepts and interactive Flutter builds exploring UI craft, architecture, and
-        real-world flows.
-      </p>
+      <p class="body-md muted">{projectsSection.lead}</p>
     </div>
 
     {
-      projects.length === 0 ? (
+      projectsSection.items.length === 0 ? (
         <div class="empty">
           <div>
-            <p class="title">The first concepts are on the workbench.</p>
-            <p class="body-md muted">
-              I'm putting together interactive Flutter concepts to publish here. Until they land, my
-              production work built for employers and their clients is under Experience.
-            </p>
+            <p class="title">{projectsSection.emptyState.title}</p>
+            <p class="body-md muted">{projectsSection.emptyState.body}</p>
           </div>
-          <a class="btn btn-outline" href="#experience">
-            See experience <Icon name="arrow-right" size={18} />
+          <a class="btn btn-outline" href={projectsSection.emptyState.cta.href}>
+            {projectsSection.emptyState.cta.label} <Icon name="arrow-right" size={18} />
           </a>
         </div>
       ) : (
         <ul class="grid">
-          {projects.map((p) => (
+          {projectsSection.items.map((p) => (
             <li class="card">
               {p.image ? (
                 <img src={p.image} alt="" loading="lazy" />
               ) : (
                 <div class="media" aria-hidden="true">
                   <span class="monogram">{p.title.slice(0, 1)}</span>
-                  <span class="media-badge">Concept preview</span>
+                  <span class="media-badge">{projectsSection.mediaBadge}</span>
                 </div>
               )}
               <span class="label-md muted">{p.year} · {p.stack.slice(0, 3).join(' · ')}</span>
@@ -52,7 +46,7 @@ import { projects } from '../data/projects';
                 </p>
               )}
               <a class="btn btn-outline btn-sm more" href={`/projects/${p.slug}`}>
-                Read the write-up<span class="sr"> about {p.title}</span>
+                {projectsSection.cardCta.label}<span class="sr">{projectsSection.cardCta.srPrefix}{p.title}</span>
               </a>
             </li>
           ))}

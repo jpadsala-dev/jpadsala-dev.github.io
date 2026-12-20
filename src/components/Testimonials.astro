@@ -1,23 +1,20 @@
 ---
-import { testimonials } from '../data/testimonials';
+import { testimonialsSection } from '../data/testimonials';
 ---
 
 <section id="testimonials" class="section" aria-labelledby="testimonials-title">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow label-md">Client feedback</span>
-        <h2 id="testimonials-title" class="headline-md">What teams say after shipping</h2>
+        <span class="eyebrow label-md">{testimonialsSection.eyebrow}</span>
+        <h2 id="testimonials-title" class="headline-md">{testimonialsSection.title}</h2>
       </div>
-      <p class="body-md muted">
-        Notes from founders, product leads, and agency partners on delivery speed, stability, and
-        store launches.
-      </p>
+      <p class="body-md muted">{testimonialsSection.lead}</p>
     </div>
 
     <ul class="grid">
       {
-        testimonials.map((t) => (
+        testimonialsSection.items.map((t) => (
           <li class="item">
             <figure class="card">
               <div class="top">

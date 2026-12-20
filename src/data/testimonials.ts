@@ -36,3 +36,11 @@ export const testimonials: Testimonial[] = [
     projectType: 'IoT & Hardware Integration',
   },
 ];
+
+/** Single source of truth for all text content rendered in Testimonials.astro. */
+export const testimonialsSection = {
+  eyebrow: 'Client feedback',
+  title: 'What teams say after shipping',
+  lead: 'Notes from founders, product leads, and agency partners on delivery speed, stability, and store launches.',
+  items: testimonials,
+};

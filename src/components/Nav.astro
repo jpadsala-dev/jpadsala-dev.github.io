@@ -1,5 +1,5 @@
 ---
-import { profile } from '../data/profile';
+import { nav } from '../data/profile';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -8,34 +8,28 @@ interface Props {
 }
 const { home = true } = Astro.props;
 const p = home ? '' : '/';
-const links = [
-  { href: `${p}#services`, label: 'Services' },
-  { href: `${p}#work`, label: 'Work' },
-  { href: `${p}#testimonials`, label: 'Testimonials' },
-  { href: `${p}#experience`, label: 'Experience' },
-  { href: `${p}#stack`, label: 'Stack' },
-];
+const links = nav.links.map((l) => ({ href: `${p}${l.hash}`, label: l.label }));
 ---
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <a class="wordmark" href="/" aria-label={`${profile.name}, home`}>
+    <a class="wordmark" href="/" aria-label={nav.wordmarkAriaLabel}>
       <!-- "JP" by default; each initial unrolls into its word (J→Jay, P→Padsala) once .show-name is on. -->
       <span class="wm" aria-hidden="true"
-        >J<span class="unroll"><span>ay</span></span><span class="unroll gap"><span>&nbsp;</span></span
-        >P<span class="unroll late"><span>adsala</span></span></span
+        >{nav.wordmarkParts.firstInitial}<span class="unroll"><span>{nav.wordmarkParts.firstRest}</span></span><span class="unroll gap"><span>&nbsp;</span></span
+        >{nav.wordmarkParts.secondInitial}<span class="unroll late"><span>{nav.wordmarkParts.secondRest}</span></span></span
       >
     </a>
-    <nav aria-label="Primary">
+    <nav aria-label={nav.ariaLabel}>
       <ul>
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-glass btn-icon" href={profile.resume} target="_blank" rel="noopener" aria-label="View resume (PDF, opens in a new tab)" title="View resume">
+      <a class="btn btn-glass btn-icon" href={nav.resume.href} target="_blank" rel="noopener" aria-label={nav.resume.ariaLabel} title={nav.resume.title}>
         <Icon name="download" size={20} />
       </a>
-      <a class="btn btn-forest btn-sm" href={`${p}#contact`}>Get in touch</a>
+      <a class="btn btn-forest btn-sm" href={`${p}${nav.cta.hash}`}>{nav.cta.label}</a>
     </div>
   </div>
 </header>

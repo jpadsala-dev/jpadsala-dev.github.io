@@ -8,6 +8,8 @@
 //   • a card in the "Concept work" section of the home page
 //   • its own detail page at /projects/<slug>
 
+import { profile } from './profile';
+
 export type Project = {
   slug: string; // url-safe, e.g. 'ledger-pulse'
   title: string;
@@ -73,3 +75,44 @@ export const projects: Project[] = [
 
 /** Home page Personal work section. Follows `projects`, so the first demo brings it back. Set this to `true` to show the empty state instead. */
 export const showPersonalWork = projects.length > 0;
+
+/** Single source of truth for all text content rendered in Projects.astro. */
+export const projectsSection = {
+  eyebrow: 'Concept work',
+  title: 'Selected concepts & prototypes',
+  lead: 'Product concepts and interactive Flutter builds exploring UI craft, architecture, and real-world flows.',
+  items: projects,
+  emptyState: {
+    title: 'The first concepts are on the workbench.',
+    body: "I'm putting together interactive Flutter concepts to publish here. Until they land, my production work built for employers and their clients is under Experience.",
+    cta: {
+      label: 'See experience',
+      href: '#experience',
+    },
+  },
+  mediaBadge: 'Concept preview',
+  cardCta: {
+    label: 'Read the write-up',
+    srPrefix: ' about ',
+  },
+};
+
+/** Single source of truth for all static text content rendered in projects/[slug].astro. */
+export const projectDetailPage = {
+  titleSuffix: ` | ${profile.name}`,
+  backLink: {
+    label: '← All concept work',
+    href: '/#work',
+  },
+  metaCategory: 'Concept work',
+  linkLabels: {
+    source: 'Source code',
+    demo: 'Live demo',
+    playStore: 'Google Play',
+    appStore: 'App Store',
+  },
+  screenshotAltPrefix: 'Screenshot of ',
+  aboutHeading: 'About',
+  highlightsHeading: 'Highlights',
+  stackHeading: 'Built with',
+};

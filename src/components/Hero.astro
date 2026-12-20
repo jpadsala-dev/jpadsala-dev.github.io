@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { profile, releaseCard as rc, skillRail } from '../data/profile';
+import { hero } from '../data/profile';
 
 ---
 
@@ -24,68 +24,66 @@ import { profile, releaseCard as rc, skillRail } from '../data/profile';
 
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="label-md where">{profile.eyebrow} · {profile.location}</p>
-      <h1 id="hero-title" class="display-lg">{profile.name}</h1>
-      <p class="tagline">I build and ship Flutter apps and custom software to both stores.</p>
-      <p class="body-md lead">
-        Helping founders and product teams turn briefs into production iOS and Android apps, with clean architecture, optional NestJS backends, and 99.5%+ crash-free releases from one Dart codebase.
-      </p>
+      <p class="label-md where">{hero.eyebrow}</p>
+      <h1 id="hero-title" class="display-lg">{hero.title}</h1>
+      <p class="tagline">{hero.tagline}</p>
+      <p class="body-md lead">{hero.lead}</p>
       <div class="ctas">
-        <a class="btn btn-forest" href="#contact">Start a project <Icon name="arrow-right" size={18} /></a>
-        <a class="btn btn-glass" href={profile.resume} target="_blank" rel="noopener"><Icon name="arrow-up-right" size={18} /> View resume</a>
+        <a class="btn btn-forest" href={hero.ctas.primary.href}>{hero.ctas.primary.label} <Icon name="arrow-right" size={18} /></a>
+        <a class="btn btn-glass" href={hero.ctas.secondary.href} target="_blank" rel="noopener"><Icon name="arrow-up-right" size={18} /> {hero.ctas.secondary.label}</a>
       </div>
     </div>
 
-    <aside class="card" aria-label="At a glance">
+    <aside class="card" aria-label={hero.card.ariaLabel}>
       <div class="row">
         <div>
-          <span class="row-label">Platforms</span>
-          <span class="row-value">{rc.platforms}</span>
+          <span class="row-label">{hero.card.platformsLabel}</span>
+          <span class="row-value">{hero.card.platforms}</span>
         </div>
-        <span class="chip">One codebase</span>
+        <span class="chip">{hero.card.codebaseChip}</span>
       </div>
 
-      <p class="rate">Dart &amp; Flutter · {rc.experience} in production</p>
+      <p class="rate">{hero.card.experienceSummary}</p>
 
       <div class="row field">
         <div>
-          <span class="row-label">Apps released</span>
-          <span class="row-num">{rc.appsReleased}</span>
+          <span class="row-label">{hero.card.appsReleasedLabel}</span>
+          <span class="row-num">{hero.card.appsReleased}</span>
         </div>
-        <span class="row-note">{rc.appsReleasedNote}</span>
+        <span class="row-note">{hero.card.appsReleasedNote}</span>
       </div>
 
       <div class="row field">
         <div>
-          <span class="row-label">Typical delivery</span>
-          <span class="row-value">{rc.mvp}</span>
+          <span class="row-label">{hero.card.deliveryLabel}</span>
+          <span class="row-value">{hero.card.deliveryValue}</span>
         </div>
       </div>
 
       <div class="banner">
         <span class="tick"><Icon name="check" size={16} /></span>
-        <span><strong>{rc.crashFree}</strong> {rc.crashFreeNote}</span>
+        <span><strong>{hero.card.crashFree}</strong> {hero.card.crashFreeNote}</span>
       </div>
 
       <div class="row field">
         <div>
-          <span class="row-label">Release pipeline</span>
-          <span class="row-value">Signing → TestFlight → Store review</span>
+          <span class="row-label">{hero.card.pipelineLabel}</span>
+          <span class="row-value">{hero.card.pipelineValue}</span>
         </div>
       </div>
 
-      <a class="btn btn-forest send" href="#contact">Get in touch <Icon name="arrow-right" size={18} /></a>
+      <a class="btn btn-forest send" href={hero.card.cta.href}>{hero.card.cta.label} <Icon name="arrow-right" size={18} /></a>
     </aside>
   </div>
 
   <div class="rail-wrap">
     <div class="rail-track">
-      <ul class="rail" aria-label="Tools I work with">
-        {skillRail.map((s) => <li>{s}</li>)}
+      <ul class="rail" aria-label={hero.skillRail.ariaLabel}>
+        {hero.skillRail.items.map((s) => <li>{s}</li>)}
       </ul>
       <!-- duplicate set makes the loop seamless; hidden from assistive tech -->
       <ul class="rail rail-dup" aria-hidden="true">
-        {skillRail.map((s) => <li>{s}</li>)}
+        {hero.skillRail.items.map((s) => <li>{s}</li>)}
       </ul>
     </div>
   </div>

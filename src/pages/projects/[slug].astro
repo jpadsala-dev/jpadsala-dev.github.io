@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import Icon from '../../components/Icon.astro';
-import { projects, type Project } from '../../data/projects';
+import { projectDetailPage, projects, type Project } from '../../data/projects';
 
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
@@ -11,20 +11,20 @@ export function getStaticPaths() {
 
 const { project: p } = Astro.props as { project: Project };
 const links = [
-  { label: 'Source code', href: p.links?.source },
-  { label: 'Live demo', href: p.links?.demo },
-  { label: 'Google Play', href: p.links?.playStore },
-  { label: 'App Store', href: p.links?.appStore },
+  { label: projectDetailPage.linkLabels.source, href: p.links?.source },
+  { label: projectDetailPage.linkLabels.demo, href: p.links?.demo },
+  { label: projectDetailPage.linkLabels.playStore, href: p.links?.playStore },
+  { label: projectDetailPage.linkLabels.appStore, href: p.links?.appStore },
 ].filter((l): l is { label: string; href: string } => Boolean(l.href));
 ---
 
-<Base title={`${p.title} | Jay Padsala`} description={p.tagline}>
+<Base title={`${p.title}${projectDetailPage.titleSuffix}`} description={p.tagline}>
   <Nav home={false} />
   <main id="main">
     <section class="head">
       <div class="wrap">
-        <a class="back label-md" href="/#work">← All concept work</a>
-        <p class="label-md meta">{p.year} · Concept work</p>
+        <a class="back label-md" href={projectDetailPage.backLink.href}>{projectDetailPage.backLink.label}</a>
+        <p class="label-md meta">{p.year} · {projectDetailPage.metaCategory}</p>
         <h1 class="display-lg">{p.title}</h1>
         <p class="body-md lead">{p.tagline}</p>
         {
@@ -43,15 +43,15 @@ const links = [
 
     <section class="section">
       <div class="wrap body">
-        {p.image && <img class="shot" src={p.image} alt={`Screenshot of ${p.title}`} />}
+        {p.image && <img class="shot" src={p.image} alt={`${projectDetailPage.screenshotAltPrefix}${p.title}`} />}
         <div class="cols">
           <div class="main">
-            <h2 class="title">About</h2>
+            <h2 class="title">{projectDetailPage.aboutHeading}</h2>
             <p class="body-md">{p.summary}</p>
             {
               p.highlights.length > 0 && (
                 <>
-                  <h2 class="title">Highlights</h2>
+                  <h2 class="title">{projectDetailPage.highlightsHeading}</h2>
                   <ul class="hl">
                     {p.highlights.map((h) => (
                       <li>
@@ -65,7 +65,7 @@ const links = [
             }
           </div>
           <aside>
-            <h2 class="label-md muted">Built with</h2>
+            <h2 class="label-md muted">{projectDetailPage.stackHeading}</h2>
             <ul class="chips">{p.stack.map((s) => <li>{s}</li>)}</ul>
           </aside>
         </div>

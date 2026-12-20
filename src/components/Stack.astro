@@ -1,18 +1,18 @@
 ---
-import { stack } from '../data/profile';
+import { stackSection } from '../data/profile';
 ---
 
 <section id="stack" class="section" aria-labelledby="stack-title">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow label-md">Stack</span>
-        <h2 id="stack-title" class="headline-md">What I reach for</h2>
+        <span class="eyebrow label-md">{stackSection.eyebrow}</span>
+        <h2 id="stack-title" class="headline-md">{stackSection.title}</h2>
       </div>
     </div>
     <dl>
       {
-        stack.map((s) => (
+        stackSection.items.map((s) => (
           <div class="row">
             <dt class="label-md">{s.group}</dt>
             <dd>{s.items}</dd>

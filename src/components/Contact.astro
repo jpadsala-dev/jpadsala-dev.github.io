@@ -1,31 +1,26 @@
 ---
 import Icon from './Icon.astro';
-import { profile } from '../data/profile';
-
-// Pre-filled subject so project enquiries are easy to spot in the inbox.
-const projectMail = `mailto:${profile.email}?subject=${encodeURIComponent('Project enquiry')}`;
+import { contactSection } from '../data/profile';
 ---
 
 <section id="contact" class="section contact" aria-labelledby="contact-title">
   <div class="wrap">
-    <span class="eyebrow label-md">Contact</span>
-    <h2 id="contact-title" class="display-lg">Let's work together</h2>
-    <p class="body-md muted lead">
-      Whether it's a role or a project, email is the fastest way to reach me. I'm based in {profile.location}.
-    </p>
+    <span class="eyebrow label-md">{contactSection.eyebrow}</span>
+    <h2 id="contact-title" class="display-lg">{contactSection.title}</h2>
+    <p class="body-md muted lead">{contactSection.lead}</p>
 
     <div class="paths">
       <article class="path path-primary" aria-labelledby="path-role">
-        <h3 id="path-role">Hiring for a role?</h3>
-        <p>My resume has the full history: teams, stack and release record.</p>
+        <h3 id="path-role">{contactSection.rolePath.title}</h3>
+        <p>{contactSection.rolePath.body}</p>
         <div class="path-actions">
-          <a class="btn btn-lime" href={profile.resume} target="_blank" rel="noopener">
-            <Icon name="arrow-up-right" size={18} /> View resume
+          <a class="btn btn-lime" href={contactSection.rolePath.resumeCta.href} target="_blank" rel="noopener">
+            <Icon name="arrow-up-right" size={18} /> {contactSection.rolePath.resumeCta.label}
           </a>
           {
-            profile.links.linkedin && (
-              <a class="btn btn-glass" href={profile.links.linkedin} rel="me noopener" target="_blank">
-                LinkedIn <Icon name="arrow-up-right" size={16} />
+            contactSection.rolePath.linkedinCta.href && (
+              <a class="btn btn-glass" href={contactSection.rolePath.linkedinCta.href} rel="me noopener" target="_blank">
+                {contactSection.rolePath.linkedinCta.label} <Icon name="arrow-up-right" size={16} />
               </a>
             )
           }
@@ -33,16 +28,16 @@ const projectMail = `mailto:${profile.email}?subject=${encodeURIComponent('Proje
       </article>
 
       <article class="path" aria-labelledby="path-project">
-        <h3 id="path-project">Need an app built?</h3>
-        <p class="muted">Send a short brief: what it should do, which platforms, and when you need it.</p>
+        <h3 id="path-project">{contactSection.projectPath.title}</h3>
+        <p class="muted">{contactSection.projectPath.body}</p>
         <div class="path-actions">
-          <a class="btn btn-forest" href={projectMail}>
-            <Icon name="mail" size={18} /> Email a brief
+          <a class="btn btn-forest" href={contactSection.projectPath.emailCta.href}>
+            <Icon name="mail" size={18} /> {contactSection.projectPath.emailCta.label}
           </a>
           {
-            profile.links.github && (
-              <a class="btn btn-glass" href={profile.links.github} rel="me noopener" target="_blank">
-                GitHub <Icon name="arrow-up-right" size={16} />
+            contactSection.projectPath.githubCta.href && (
+              <a class="btn btn-glass" href={contactSection.projectPath.githubCta.href} rel="me noopener" target="_blank">
+                {contactSection.projectPath.githubCta.label} <Icon name="arrow-up-right" size={16} />
               </a>
             )
           }
@@ -51,7 +46,7 @@ const projectMail = `mailto:${profile.email}?subject=${encodeURIComponent('Proje
     </div>
 
     <p class="direct">
-      Or write directly to <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      {contactSection.direct.prefix}<a href={contactSection.direct.href}>{contactSection.direct.email}</a>
     </p>
   </div>
 </section>
