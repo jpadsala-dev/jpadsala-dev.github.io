@@ -3,29 +3,25 @@ import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
-import { clientWork, otherClientWork } from '../data/clientWork';
-import { profile } from '../data/profile';
+import { clientWorkPage } from '../data/clientWork';
 ---
 
 <Base
-  title="Company & client work | Jay Padsala"
-  description="Case studies of production Flutter apps built for employers and their clients: Shuffleburn, Flient, PickupBuddy, ELIM and Sentinelle."
+  title={clientWorkPage.pageTitle}
+  description={clientWorkPage.pageDescription}
 >
   <Nav home={false} />
   <main id="main">
     <section class="head">
       <div class="wrap">
-        <a class="back label-md" href="/#experience">← Experience</a>
-        <p class="label-md meta">Case studies</p>
-        <h1 class="display-lg">Company &amp; client work</h1>
-        <p class="body-md lead">
-          Production Flutter apps I built as an employee, for my employers and their clients. My resume lists
-          them in a line each; this page has the detail.
-        </p>
-        <nav class="toc" aria-label="Apps on this page">
+        <a class="back label-md" href={clientWorkPage.backLink.href}>{clientWorkPage.backLink.label}</a>
+        <p class="label-md meta">{clientWorkPage.eyebrow}</p>
+        <h1 class="display-lg">{clientWorkPage.title}</h1>
+        <p class="body-md lead">{clientWorkPage.lead}</p>
+        <nav class="toc" aria-label={clientWorkPage.tocAriaLabel}>
           <ul>
-            {clientWork.map((a) => <li><a href={`#${a.id}`}>{a.name}</a></li>)}
-            <li><a href="#more">More</a></li>
+            {clientWorkPage.items.map((a) => <li><a href={`#${a.id}`}>{a.name}</a></li>)}
+            <li><a href={`#${clientWorkPage.moreSection.id}`}>{clientWorkPage.tocMoreLabel}</a></li>
           </ul>
         </nav>
       </div>
@@ -35,7 +31,7 @@ import { profile } from '../data/profile';
       <div class="wrap">
         <ol class="apps">
           {
-            clientWork.map((a) => (
+            clientWorkPage.items.map((a) => (
               <li class="app" id={a.id}>
                 <div class="side">
                   <p class="label-md muted">{a.kind}</p>
@@ -47,12 +43,12 @@ import { profile } from '../data/profile';
                     <div class="stores">
                       {a.playStore && (
                         <a class="btn btn-outline btn-sm" href={a.playStore} target="_blank" rel="noopener">
-                          Google Play <Icon name="arrow-up-right" size={16} />
+                          {clientWorkPage.storeLabels.playStore} <Icon name="arrow-up-right" size={16} />
                         </a>
                       )}
                       {a.appStore && (
                         <a class="btn btn-outline btn-sm" href={a.appStore} target="_blank" rel="noopener">
-                          App Store <Icon name="arrow-up-right" size={16} />
+                          {clientWorkPage.storeLabels.appStore} <Icon name="arrow-up-right" size={16} />
                         </a>
                       )}
                     </div>
@@ -61,7 +57,7 @@ import { profile } from '../data/profile';
                 </div>
                 <div class="main">
                   <p class="body-md">{a.summary}</p>
-                  {a.role && <p class="role"><strong>My part:</strong> {a.role}</p>}
+                  {a.role && <p class="role"><strong>{clientWorkPage.roleLabel}</strong> {a.role}</p>}
                   {a.highlights && a.highlights.length > 0 && (
                     <ul class="hl">
                       {a.highlights.map((h) => (
@@ -76,14 +72,14 @@ import { profile } from '../data/profile';
               </li>
             ))
           }
-          <li class="app" id="more">
+          <li class="app" id={clientWorkPage.moreSection.id}>
             <div class="side">
-              <p class="label-md muted">Also</p>
-              <h2 class="headline-md">More production apps</h2>
+              <p class="label-md muted">{clientWorkPage.moreSection.eyebrow}</p>
+              <h2 class="headline-md">{clientWorkPage.moreSection.title}</h2>
             </div>
             <div class="main">
               <ul class="hl">
-                {otherClientWork.map((o) => (
+                {clientWorkPage.moreSection.items.map((o) => (
                   <li>
                     <span class="ok"><Icon name="check" size={20} /></span>
                     <span><strong>{o.name}</strong>: {o.kind}</span>
@@ -95,9 +91,9 @@ import { profile } from '../data/profile';
         </ol>
 
         <div class="foot">
-          <p class="body-md muted">The full history, with teams and dates, is in my resume.</p>
-          <a class="btn btn-forest" href={profile.resume} target="_blank" rel="noopener">
-            <Icon name="arrow-up-right" size={18} /> View resume
+          <p class="body-md muted">{clientWorkPage.footer.text}</p>
+          <a class="btn btn-forest" href={clientWorkPage.footer.cta.href} target="_blank" rel="noopener">
+            <Icon name="arrow-up-right" size={18} /> {clientWorkPage.footer.cta.label}
           </a>
         </div>
       </div>

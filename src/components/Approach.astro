@@ -1,25 +1,23 @@
 ---
 import Icon from './Icon.astro';
-import { principles, releaseCard as rc } from '../data/profile';
+import { approachSection } from '../data/profile';
 ---
 
 <section id="approach" class="section approach" aria-labelledby="approach-title">
   <div class="wrap grid">
     <div class="media" aria-hidden="true">
-      <span class="badge">Firebase Crashlytics</span>
-      <span class="big">{rc.crashFree}</span>
-      <span class="cap">crash-free users across the apps I've released at work</span>
+      <span class="badge">{approachSection.badge}</span>
+      <span class="big">{approachSection.stat}</span>
+      <span class="cap">{approachSection.statCaption}</span>
     </div>
 
     <div class="copy">
-      <span class="eyebrow label-md">Approach</span>
-      <h2 id="approach-title" class="headline-md">Built to last past launch day</h2>
-      <p class="body-md muted intro">
-        Shipping is the start. These are the habits that keep an app maintainable, fast and in the stores.
-      </p>
+      <span class="eyebrow label-md">{approachSection.eyebrow}</span>
+      <h2 id="approach-title" class="headline-md">{approachSection.title}</h2>
+      <p class="body-md muted intro">{approachSection.intro}</p>
       <ul class="list">
         {
-          principles.map((p) => (
+          approachSection.items.map((p) => (
             <li>
               <span class="ok"><Icon name="check" size={20} /></span>
               <div>
@@ -30,7 +28,7 @@ import { principles, releaseCard as rc } from '../data/profile';
           ))
         }
       </ul>
-      <a class="btn btn-lime" href="#experience">See where I've done this <Icon name="arrow-right" size={18} /></a>
+      <a class="btn btn-lime" href={approachSection.cta.href}>{approachSection.cta.label} <Icon name="arrow-right" size={18} /></a>
     </div>
   </div>
 </section>

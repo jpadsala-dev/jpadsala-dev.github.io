@@ -1,22 +1,20 @@
 ---
-import { features } from '../data/profile';
+import { featuresSection } from '../data/profile';
 ---
 
 <section id="features" class="section features" aria-labelledby="features-title">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow label-md">Shipped features</span>
-        <h2 id="features-title" class="headline-md">Live in production apps</h2>
+        <span class="eyebrow label-md">{featuresSection.eyebrow}</span>
+        <h2 id="features-title" class="headline-md">{featuresSection.title}</h2>
       </div>
-      <p class="body-md muted">
-        Features I've built and released to real users, across the company and client apps under Experience.
-      </p>
+      <p class="body-md muted">{featuresSection.lead}</p>
     </div>
 
     <ul class="grid" id="features-grid">
       {
-        features.map((f) => (
+        featuresSection.items.map((f) => (
           <li class="tile">
             <span class="tag">{f.tag}</span>
             <h3>{f.title}</h3>
@@ -25,15 +23,15 @@ import { features } from '../data/profile';
         ))
       }
       <li class="tile more">
-        <h3>And more</h3>
-        <p>Plenty more shipped that I'm still writing up.</p>
+        <h3>{featuresSection.moreTile.title}</h3>
+        <p>{featuresSection.moreTile.body}</p>
       </li>
     </ul>
     <!-- The list is in priority order: show the top rows, reveal the rest on demand. -->
     <div class="toggle-row">
       <button class="btn btn-outline show-all" type="button" aria-controls="features-grid" aria-expanded="false" hidden>
-        <span class="when-closed">Show all {features.length} features</span>
-        <span class="when-open">Show fewer</span>
+        <span class="when-closed">{featuresSection.toggle.showAll}</span>
+        <span class="when-open">{featuresSection.toggle.showFewer}</span>
       </button>
     </div>
   </div>

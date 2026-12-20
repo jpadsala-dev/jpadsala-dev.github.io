@@ -1,26 +1,20 @@
 ---
-import { profile } from '../data/profile';
+import { footer } from '../data/profile';
 const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
   <div class="wrap">
     <div class="top">
-      <a class="wordmark" href="/">{profile.name}</a>
-      <nav aria-label="Footer">
+      <a class="wordmark" href="/">{footer.wordmark}</a>
+      <nav aria-label={footer.navAriaLabel}>
         <ul>
-          <li><a href="/client-work/">Work</a></li>
-          <li><a href="/#approach">Approach</a></li>
-          <li><a href="/#experience">Experience</a></li>
-          <li><a href="/#features">Features</a></li>
-          <li><a href="/#stack">Stack</a></li>
-          <li><a href="/#contact">Contact</a></li>
+          {footer.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
         </ul>
       </nav>
     </div>
     <p class="legal">
-      © {year} {profile.name}. {profile.role}, {profile.location}. Apps named under Experience
-      were built for my employers and their clients and belong to them.
+      © {year} {footer.legalSuffix}
     </p>
   </div>
 </footer>

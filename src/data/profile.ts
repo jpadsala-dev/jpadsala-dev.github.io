@@ -33,6 +33,48 @@ export const skillRail = [
   'Widget tests', 'TestFlight', 'Play Console', 'NestJS',
 ];
 
+/** Single source of truth for all text content rendered in Hero.astro. */
+export const hero = {
+  eyebrow: `${profile.role} · ${profile.location}`,
+  title: profile.name,
+  tagline: 'I build and ship Flutter apps and custom software to both stores.',
+  lead: 'Helping founders and product teams turn briefs into production iOS and Android apps, with clean architecture, optional NestJS backends, and 99.5%+ crash-free releases from one Dart codebase.',
+  ctas: {
+    primary: {
+      label: 'Start a project',
+      href: '#contact',
+    },
+    secondary: {
+      label: 'View resume',
+      href: profile.resume,
+    },
+  },
+  card: {
+    ariaLabel: 'At a glance',
+    platformsLabel: 'Platforms',
+    platforms: releaseCard.platforms,
+    codebaseChip: 'One codebase',
+    experienceSummary: `Dart & Flutter · ${releaseCard.experience} in production`,
+    appsReleasedLabel: 'Apps released',
+    appsReleased: releaseCard.appsReleased,
+    appsReleasedNote: releaseCard.appsReleasedNote,
+    deliveryLabel: 'Typical delivery',
+    deliveryValue: releaseCard.mvp,
+    crashFree: releaseCard.crashFree,
+    crashFreeNote: releaseCard.crashFreeNote,
+    pipelineLabel: 'Release pipeline',
+    pipelineValue: 'Signing → TestFlight → Store review',
+    cta: {
+      label: 'Get in touch',
+      href: '#contact',
+    },
+  },
+  skillRail: {
+    ariaLabel: 'Tools I work with',
+    items: skillRail,
+  },
+};
+
 export const principles = [
   {
     title: 'Architecture that survives the next feature',
@@ -170,3 +212,156 @@ export const stack: { group: string; items: string }[] = [
   { group: 'Quality', items: 'Widget & unit tests, accessibility checks, DevTools profiling, isolates' },
   { group: 'Shipping', items: 'Play Console, App Store Connect, TestFlight, Git, GitHub' },
 ];
+
+/** Single source of truth for default metadata and layout copy rendered in Base.astro. */
+export const siteMeta = {
+  lang: 'en',
+  defaultTitle: `${profile.name} | ${profile.role}`,
+  defaultDescription: `${profile.name} is a Full-Stack Flutter developer in ${profile.location} with 4+ years building and releasing iOS and Android apps, plus custom software and backends.`,
+  ogImageAlt: `${profile.name} | ${profile.role}`,
+  skipToContent: 'Skip to content',
+};
+
+/** Single source of truth for all text content rendered in Nav.astro. */
+export const nav = {
+  wordmarkAriaLabel: `${profile.name}, home`,
+  wordmarkParts: {
+    firstInitial: 'J',
+    firstRest: 'ay',
+    secondInitial: 'P',
+    secondRest: 'adsala',
+  },
+  ariaLabel: 'Primary',
+  links: [
+    { hash: '#services', label: 'Services' },
+    { hash: '#work', label: 'Work' },
+    { hash: '#testimonials', label: 'Testimonials' },
+    { hash: '#experience', label: 'Experience' },
+    { hash: '#stack', label: 'Stack' },
+  ],
+  resume: {
+    href: profile.resume,
+    ariaLabel: 'View resume (PDF, opens in a new tab)',
+    title: 'View resume',
+  },
+  cta: {
+    hash: '#contact',
+    label: 'Get in touch',
+  },
+};
+
+/** Single source of truth for all text content rendered in Approach.astro. */
+export const approachSection = {
+  badge: 'Firebase Crashlytics',
+  stat: releaseCard.crashFree,
+  statCaption: "crash-free users across the apps I've released at work",
+  eyebrow: 'Approach',
+  title: 'Built to last past launch day',
+  intro: 'Shipping is the start. These are the habits that keep an app maintainable, fast and in the stores.',
+  items: principles,
+  cta: {
+    label: "See where I've done this",
+    href: '#experience',
+  },
+};
+
+/** Single source of truth for all text content rendered in Features.astro. */
+export const featuresSection = {
+  eyebrow: 'Shipped features',
+  title: 'Live in production apps',
+  lead: "Features I've built and released to real users, across the company and client apps under Experience.",
+  items: features,
+  moreTile: {
+    title: 'And more',
+    body: "Plenty more shipped that I'm still writing up.",
+  },
+  toggle: {
+    showAll: `Show all ${features.length} features`,
+    showFewer: 'Show fewer',
+  },
+};
+
+/** Single source of truth for all text content rendered in Experience.astro. */
+export const experienceSection = {
+  eyebrow: 'Experience',
+  title: 'Four years, four teams',
+  lead: 'From intern to owning the release pipeline for 15+ production apps.',
+  jobs: experience,
+  companyWorkLabelPrefix: 'Company & client apps I worked on at ',
+  companyWorkMoreAriaSuffix: ' company and client apps, open the case studies',
+  caseStudiesLink: {
+    label: 'Read the case studies',
+    href: '/client-work/',
+  },
+  educationLabel: 'Education',
+  education,
+};
+
+/** Single source of truth for all text content rendered in Stack.astro. */
+export const stackSection = {
+  eyebrow: 'Stack',
+  title: 'What I reach for',
+  items: stack,
+};
+
+/** Single source of truth for all text content rendered in Contact.astro. */
+export const contactSection = {
+  eyebrow: 'Contact',
+  title: "Let's work together",
+  lead: `Whether it's a role or a project, email is the fastest way to reach me. I'm based in ${profile.location}.`,
+  rolePath: {
+    title: 'Hiring for a role?',
+    body: 'My resume has the full history: teams, stack and release record.',
+    resumeCta: {
+      label: 'View resume',
+      href: profile.resume,
+    },
+    linkedinCta: {
+      label: 'LinkedIn',
+      href: profile.links.linkedin,
+    },
+  },
+  projectPath: {
+    title: 'Need an app built?',
+    body: 'Send a short brief: what it should do, which platforms, and when you need it.',
+    emailCta: {
+      label: 'Email a brief',
+      href: `mailto:${profile.email}?subject=${encodeURIComponent('Project enquiry')}`,
+    },
+    githubCta: {
+      label: 'GitHub',
+      href: profile.links.github,
+    },
+  },
+  direct: {
+    prefix: 'Or write directly to ',
+    email: profile.email,
+    href: `mailto:${profile.email}`,
+  },
+};
+
+/** Single source of truth for all text content rendered in Footer.astro. */
+export const footer = {
+  wordmark: profile.name,
+  navAriaLabel: 'Footer',
+  links: [
+    { href: '/client-work/', label: 'Work' },
+    { href: '/#approach', label: 'Approach' },
+    { href: '/#experience', label: 'Experience' },
+    { href: '/#features', label: 'Features' },
+    { href: '/#stack', label: 'Stack' },
+    { href: '/#contact', label: 'Contact' },
+  ],
+  legalSuffix: `${profile.name}. ${profile.role}, ${profile.location}. Apps named under Experience were built for my employers and their clients and belong to them.`,
+};
+
+/** Single source of truth for all text content rendered in 404.astro. */
+export const notFoundPage = {
+  pageTitle: `Page not found | ${profile.name}`,
+  code: '404',
+  heading: "This page didn't make it through review.",
+  cta: {
+    label: 'Back to the home page',
+    href: '/',
+  },
+};

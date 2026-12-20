@@ -4,6 +4,8 @@
 // The resume lists these in one line each and links to /client-work for the details,
 // so keep this the detailed version. Each `id` is the page anchor (/client-work#flient).
 
+import { profile } from './profile';
+
 export type ClientApp = {
   id: string;
   name: string;
@@ -112,3 +114,38 @@ export const otherClientWork: { name: string; kind: string }[] = [
   { name: 'AI support chatbot', kind: 'AI-powered customer support app' },
   { name: 'Twitch scheduler', kind: 'Stream schedule manager with Twitch sign-in' },
 ];
+
+/** Single source of truth for all text content rendered in client-work.astro. */
+export const clientWorkPage = {
+  pageTitle: `Company & client work | ${profile.name}`,
+  pageDescription:
+    'Case studies of production Flutter apps built for employers and their clients: Shuffleburn, Flient, PickupBuddy, ELIM and Sentinelle.',
+  backLink: {
+    label: '← Experience',
+    href: '/#experience',
+  },
+  eyebrow: 'Case studies',
+  title: 'Company & client work',
+  lead: 'Production Flutter apps I built as an employee, for my employers and their clients. My resume lists them in a line each; this page has the detail.',
+  tocAriaLabel: 'Apps on this page',
+  tocMoreLabel: 'More',
+  items: clientWork,
+  storeLabels: {
+    playStore: 'Google Play',
+    appStore: 'App Store',
+  },
+  roleLabel: 'My part:',
+  moreSection: {
+    id: 'more',
+    eyebrow: 'Also',
+    title: 'More production apps',
+    items: otherClientWork,
+  },
+  footer: {
+    text: 'The full history, with teams and dates, is in my resume.',
+    cta: {
+      label: 'View resume',
+      href: profile.resume,
+    },
+  },
+};

@@ -68,3 +68,24 @@ export const services: Service[] = [
     idealFor: 'Live apps iterating with active users and growing roadmaps',
   },
 ];
+
+/** Single source of truth for all text content rendered in Services.astro. */
+export const servicesSection = {
+  eyebrow: 'Services',
+  title: 'How we can work together',
+  lead: 'Focused Flutter and full-stack engagements, from first release to custom software builds and store rescue, built on the same habits behind 15+ shipped apps.',
+  items: services,
+  deliverablesAriaPrefix: "What's included in ",
+  idealForLabel: 'Best for',
+  cardCta: {
+    label: 'Discuss scope',
+    href: '#contact',
+  },
+  footer: {
+    text: 'Not sure which engagement fits? Send a short brief with your platform goals and timeline.',
+    cta: {
+      label: 'Start a project',
+      href: '#contact',
+    },
+  },
+};
