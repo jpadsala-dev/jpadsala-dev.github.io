@@ -70,3 +70,6 @@ export const projects: Project[] = [
     // image: '/projects/atelier-stay.png',
   },
 ];
+
+/** Home page Personal work section. Follows `projects`, so the first demo brings it back. Set this to `true` to show the empty state instead. */
+export const showPersonalWork = projects.length > 0;
