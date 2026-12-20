@@ -3,7 +3,7 @@
 
 export const profile = {
   name: 'Jay Padsala',
-  role: 'Flutter Developer',
+  role: 'Full-Stack Flutter Developer',
   location: 'Surat, Gujarat, India',
   email: 'jpadsala.developer@gmail.com',
   resume: '/jay-padsala-resume.pdf',
@@ -107,10 +107,10 @@ export const experience: Job[] = [
     ],
     companyWork: [
       'Shuffleburn',
-      'Flient — IoT smart locks',
-      'PickupBuddy — cargo logistics',
-      'ELIM — radio streaming',
-      'La Dolce Vita — venue booking',
+      'Flient: IoT smart locks',
+      'PickupBuddy: cargo logistics',
+      'ELIM: radio streaming',
+      'La Dolce Vita: venue booking',
       'AI chatbot',
       'Twitch scheduler',
     ],

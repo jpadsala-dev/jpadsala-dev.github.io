@@ -1,32 +1,72 @@
-// Personal demo projects ONLY. Employer / client apps belong in profile.ts → experience.
+// Concept work & interactive prototypes. Employer / client apps belong in profile.ts → experience.
 //
-// Add a project by appending an object below. Each one gets:
-//   • a card in the "Personal projects" section of the home page
-//   • its own page at /projects/<slug>
-// While this list is empty, the home page shows an honest "on the way" panel instead.
+// PLACEHOLDER CONCEPT ENTRIES BELOW:
+// These 3 entries are structured placeholders for the service-first portfolio experiment.
+// Drop real cover images into /public/projects/ and uncomment each `image` field when ready.
+//
+// Each entry automatically gets:
+//   • a card in the "Concept work" section of the home page
+//   • its own detail page at /projects/<slug>
 
 export type Project = {
-  slug: string; // url-safe, e.g. 'habit-tracker'
+  slug: string; // url-safe, e.g. 'ledger-pulse'
   title: string;
   tagline: string; // one sentence for the card
   summary: string; // a short paragraph for the project page
-  stack: string[]; // e.g. ['Flutter', 'BLoC', 'Hive']
+  stack: string[]; // e.g. ['Flutter', 'BLoC', 'Drift']
   highlights: string[]; // what was interesting / hard, one line each
   year: string;
   links?: { source?: string; demo?: string; playStore?: string; appStore?: string };
-  image?: string; // path under /public, e.g. '/projects/habit-tracker.png'
+  image?: string; // path under /public, e.g. '/projects/ledger-pulse.png'
 };
 
 export const projects: Project[] = [
-  // {
-  //   slug: 'example-app',
-  //   title: 'Example App',
-  //   tagline: 'What it does, in one sentence.',
-  //   summary: 'Why you built it and what problem it solves.',
-  //   stack: ['Flutter', 'BLoC', 'GoRouter'],
-  //   highlights: ['Offline-first sync with Hive', 'Custom animated charts with CustomPaint'],
-  //   year: '2026',
-  //   links: { source: 'https://github.com/…', demo: 'https://…' },
-  //   image: '/projects/example-app.png',
-  // },
+  {
+    slug: 'ledger-pulse',
+    title: 'LedgerPulse',
+    tagline:
+      'Multi-currency expense tracker concept with instant receipt splitting and offline-first sync.',
+    summary:
+      'A personal finance and shared-expense Flutter prototype designed around fast one-handed entry, live FX conversion, and clear cash-flow charts that work seamlessly without a network connection.',
+    stack: ['Flutter', 'Riverpod', 'Drift', 'CustomPaint'],
+    highlights: [
+      'Offline-first local SQLite ledger with deterministic conflict resolution',
+      'Interactive 60fps spending charts built with CustomPaint and implicit animations',
+      'Instant multi-currency conversion and split-bill settlement flows',
+    ],
+    year: '2026',
+    // image: '/projects/ledger-pulse.png',
+  },
+  {
+    slug: 'hearth-iot',
+    title: 'Hearth OS',
+    tagline:
+      'Smart-home control hub concept for BLE/Wi-Fi device provisioning, scenes, and energy schedules.',
+    summary:
+      'An IoT companion app concept focused on making hardware onboarding effortless. Covers BLE discovery, Wi-Fi credential handoff, low-latency room controls, and live energy telemetry.',
+    stack: ['Flutter', 'BLoC', 'BLE', 'MQTT'],
+    highlights: [
+      'Guided BLE-to-Wi-Fi provisioning flow with clear recovery states for dropped handshakes',
+      'Real-time MQTT device state updates with optimistic UI toggles and haptic feedback',
+      'Custom radial thermostat and dimmer controls tuned for one-thumb use',
+    ],
+    year: '2026',
+    // image: '/projects/hearth-iot.png',
+  },
+  {
+    slug: 'atelier-stay',
+    title: 'Atelier Stay',
+    tagline:
+      'Boutique booking and concierge commerce concept with frictionless date picking and checkout.',
+    summary:
+      'A hospitality and local-experience booking prototype exploring high-craft visual hierarchy, map-synchronized property discovery, and a three-step checkout flow with Apple Pay and Google Pay patterns.',
+    stack: ['Flutter', 'GoRouter', 'Stripe', 'REST API'],
+    highlights: [
+      'Split map-and-sheet browsing with smooth gesture-driven transitions',
+      'Availability calendar with dynamic nightly pricing and instant fee breakdown',
+      'Deep-linked booking confirmations and offline itinerary access',
+    ],
+    year: '2026',
+    // image: '/projects/atelier-stay.png',
+  },
 ];

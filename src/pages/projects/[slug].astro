@@ -18,13 +18,13 @@ const links = [
 ].filter((l): l is { label: string; href: string } => Boolean(l.href));
 ---
 
-<Base title={`${p.title} — Jay Padsala`} description={p.tagline}>
+<Base title={`${p.title} | Jay Padsala`} description={p.tagline}>
   <Nav home={false} />
   <main id="main">
     <section class="head">
       <div class="wrap">
-        <a class="back label-md" href="/#work">← All projects</a>
-        <p class="label-md meta">{p.year} · Personal project</p>
+        <a class="back label-md" href="/#work">← All concept work</a>
+        <p class="label-md meta">{p.year} · Concept work</p>
         <h1 class="display-lg">{p.title}</h1>
         <p class="body-md lead">{p.tagline}</p>
         {
