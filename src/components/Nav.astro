@@ -9,10 +9,10 @@ interface Props {
 const { home = true } = Astro.props;
 const p = home ? '' : '/';
 const links = [
-  { href: '/client-work/', label: 'Work' },
-  { href: `${p}#approach`, label: 'Approach' },
+  { href: `${p}#services`, label: 'Services' },
+  { href: `${p}#work`, label: 'Work' },
+  { href: `${p}#testimonials`, label: 'Testimonials' },
   { href: `${p}#experience`, label: 'Experience' },
-  { href: `${p}#features`, label: 'Features' },
   { href: `${p}#stack`, label: 'Stack' },
 ];
 ---
@@ -44,14 +44,14 @@ const links = [
 
 <script>
   // Transparent over the hero; frosted once the page scrolls.
-  // Once the first section after the hero reaches the header, "jp" becomes the full name.
+  // Once the first section after the hero (#services, falling back to #work) reaches the header, "jp" becomes the full name.
   const nav = document.querySelector<HTMLElement>('.nav');
-  const work = document.getElementById('approach');
+  const firstSection = document.getElementById('services') ?? document.getElementById('work');
   const update = () => {
     if (!nav) return;
     nav.classList.toggle('is-scrolled', window.scrollY > 8);
     const navH = nav.offsetHeight;
-    nav.classList.toggle('show-name', !!work && work.getBoundingClientRect().top <= navH);
+    nav.classList.toggle('show-name', !!firstSection && firstSection.getBoundingClientRect().top <= navH);
   };
   update();
   window.addEventListener('scroll', update, { passive: true });

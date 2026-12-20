@@ -6,8 +6,9 @@ dist/
 .DS_Store
 .claude/settings.local.json
 
-# Master résumé contains a phone number — keep it local. The public copy is public/jay-padsala-resume.pdf
+# Master résumé contains a phone number, so keep it local. The public copy is public/jay-padsala-resume.pdf
 Jay Padsala - Flutter Developer Resume.pdf
 
 # Claude Code worktrees
 .claude/worktrees/
+.screenshots/

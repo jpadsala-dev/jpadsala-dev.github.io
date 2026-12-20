@@ -59,7 +59,7 @@
 
   /* accents */
   --accent-positive: #008026;
-  /* design.md link blue #0097C7 is 3.3:1 on white — fails WCAG AA for body text,
+  /* design.md link blue #0097C7 is 3.3:1 on white, which fails WCAG AA for body text,
      so inline links use primary ink + underline instead. */
 
   /* roles (what components use) */

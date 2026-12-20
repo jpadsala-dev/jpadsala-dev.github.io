@@ -2,10 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
 import Projects from '../components/Projects.astro';
+import Testimonials from '../components/Testimonials.astro';
 import Approach from '../components/Approach.astro';
-import Experience from '../components/Experience.astro';
 import Features from '../components/Features.astro';
+import Experience from '../components/Experience.astro';
 import Stack from '../components/Stack.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
@@ -19,10 +21,12 @@ import { showPersonalWork } from '../data/projects';
   <Nav />
   <main id="main">
     <Hero />
-    {showPersonalWork && <Projects />}
+    <Services />
+    <Projects />
+    <Testimonials />
+    <Features />
     <Approach />
     <Experience />
-    <Features />
     <Stack />
     <Contact />
   </main>

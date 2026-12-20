@@ -72,8 +72,7 @@ export const clientWork: ClientApp[] = [
     kind: 'Christian radio & sermon streaming app',
     stack: ['Flutter', 'Cloud Firestore', 'RxDart'],
     summary:
-      'Official app of Misión Cristiana Elim, El Salvador — streams the church\'s live radio stations and recorded sermons, with background audio across multiple tracks.',
-    figures: '10K+ Google Play downloads · 5.0 / 5 on the App Store (23 ratings, US)',
+      'Official app of Misión Cristiana Elim, El Salvador. Streams the church\'s live radio stations and recorded sermons, with background audio across multiple tracks. 10K+ downloads on Google Play and 5.0/5 on the App Store (23 ratings, US).',
     role: 'Built the player and the content backend.',
     highlights: [
       'Background audio playback across multiple tracks.',

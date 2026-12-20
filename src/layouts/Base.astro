@@ -8,8 +8,8 @@ interface Props {
 }
 
 const {
-  title = profile.pageTitle,
-  description = profile.description,
+  title = `${profile.name} | ${profile.role}`,
+  description = `${profile.name} is a Full-Stack Flutter developer in ${profile.location} with 4+ years building and releasing iOS and Android apps, plus custom software and backends.`,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og-image.png', Astro.site);

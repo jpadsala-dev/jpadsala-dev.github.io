@@ -1,4 +1,4 @@
-# Jay Padsala — Portfolio
+# Jay Padsala Portfolio
 
 Static portfolio site built with [Astro](https://astro.build). Styling follows the Wise `design.md`
 from superdesign.dev: lime opening band, heavy condensed display type, pill controls,

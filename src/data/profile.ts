@@ -3,13 +3,7 @@
 
 export const profile = {
   name: 'Jay Padsala',
-  /** Job title. Always "Flutter Developer" — never a seniority prefix. */
-  role: 'Flutter Developer',
-  pageTitle: 'Jay Padsala — Flutter Developer & AI Native Software Developer',
-  description:
-    'Flutter Developer and AI Native Software Developer in Surat, Gujarat, India. 4 years and 15+ live Android and iOS apps, typically an MVP in 3 weeks: the Flutter app, the Node.js / NestJS backend, the API contracts and the store release.',
-  eyebrow: 'Flutter Developer & AI Native Software Developer',
-  tagline: 'Flutter apps and the backends behind them, shipped to both stores.',
+  role: 'Full-Stack Flutter Developer',
   location: 'Surat, Gujarat, India',
   email: 'jpadsala.developer@gmail.com',
   resume: '/jay-padsala-resume.pdf',
@@ -115,10 +109,10 @@ export const experience: Job[] = [
     ],
     companyWork: [
       'Shuffleburn',
-      'Flient — IoT smart locks',
-      'PickupBuddy — cargo logistics',
-      'ELIM — radio streaming',
-      'La Dolce Vita — venue booking',
+      'Flient: IoT smart locks',
+      'PickupBuddy: cargo logistics',
+      'ELIM: radio streaming',
+      'La Dolce Vita: venue booking',
       'AI chatbot',
       'Twitch scheduler',
     ],
