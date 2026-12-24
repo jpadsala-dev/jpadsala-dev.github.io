@@ -5,9 +5,9 @@ import { projectsSection } from '../data/projects';
 
 <section id="work" class="section" aria-labelledby="work-title">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <div>
-        <span class="eyebrow label-md">{projectsSection.eyebrow}</span>
+        <span class="eyebrow">{projectsSection.eyebrow}</span>
         <h2 id="work-title" class="headline-md">{projectsSection.title}</h2>
       </div>
       <p class="body-md muted">{projectsSection.lead}</p>
@@ -15,38 +15,49 @@ import { projectsSection } from '../data/projects';
 
     {
       projectsSection.items.length === 0 ? (
-        <div class="empty">
+        <div class="empty" data-reveal>
           <div>
             <p class="title">{projectsSection.emptyState.title}</p>
             <p class="body-md muted">{projectsSection.emptyState.body}</p>
           </div>
-          <a class="btn btn-outline" href={projectsSection.emptyState.cta.href}>
-            {projectsSection.emptyState.cta.label} <Icon name="arrow-right" size={18} />
+          <a class="btn btn-secondary" href={projectsSection.emptyState.cta.href}>
+            {projectsSection.emptyState.cta.label} <Icon name="arrow-right" size={17} />
           </a>
         </div>
       ) : (
-        <ul class="grid">
+        <ul class="grid" data-reveal-group>
           {projectsSection.items.map((p) => (
-            <li class="card">
+            <li class="card" data-spotlight data-tilt data-reveal>
               {p.image ? (
-                <img src={p.image} alt={p.imageAlt ?? `${p.title} preview`} loading="lazy" />
+                <div class="cover-frame">
+                  <img src={p.image} alt={p.imageAlt ?? `${p.title} preview`} loading="lazy" />
+                </div>
               ) : (
                 <div class="media" aria-hidden="true">
                   <span class="monogram">{p.title.slice(0, 1)}</span>
                   <span class="media-badge">{projectsSection.mediaBadge}</span>
                 </div>
               )}
-              <span class="label-md muted">{p.year} · {p.stack.slice(0, 3).join(' · ')}</span>
+              <span class="meta">
+                {p.year} · {p.stack.slice(0, 3).join(' · ')}
+              </span>
               <h3 class="title">{p.title}</h3>
-              <p class="muted">{p.tagline}</p>
+              <p class="muted tagline">{p.tagline}</p>
               {p.highlights[0] && (
                 <p class="hl">
-                  <span class="ok"><Icon name="check" size={18} /></span>
-                  {p.highlights[0]}
+                  <span class="ok" aria-hidden="true">
+                    <Icon name="check" size={16} />
+                  </span>
+                  <span>{p.highlights[0]}</span>
                 </p>
               )}
-              <a class="btn btn-outline btn-sm more" href={`/projects/${p.slug}`}>
-                {projectsSection.cardCta.label}<span class="sr">{projectsSection.cardCta.srPrefix}{p.title}</span>
+              <a class="btn-text-arrow more" href={`/projects/${p.slug}`}>
+                {projectsSection.cardCta.label}
+                <span class="sr">
+                  {projectsSection.cardCta.srPrefix}
+                  {p.title}
+                </span>
+                <Icon name="arrow-right" size={15} />
               </a>
             </li>
           ))}
@@ -58,39 +69,172 @@ import { projectsSection } from '../data/projects';
 
 <style>
   .empty {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 24px 40px; padding: clamp(28px, 4vw, 48px);
-    background: var(--surface-muted); border-radius: var(--r-card);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 40px;
+    padding: clamp(28px, 4vw, 44px);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-card);
   }
-  .empty > div { flex: 1 1 420px; max-width: 760px; }
-  .empty p { margin: 0; }
-  .empty .body-md { margin-top: 16px; }
+  .empty > div {
+    flex: 1 1 420px;
+    max-width: 760px;
+  }
+  .empty p {
+    margin: 0;
+  }
+  .empty .body-md {
+    margin-top: 14px;
+  }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 30px; margin: 0; padding: 0; list-style: none; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
   .card {
-    display: flex; flex-direction: column; gap: 12px; padding: 32px 30px 30px;
-    border-radius: var(--r-card); box-shadow: var(--hairline); background: var(--card-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 20px 24px;
+    border-radius: var(--r-card);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    will-change: transform;
+    transition: border-color var(--settle), transform 0.2s ease-out;
   }
-  .card img, .media {
-    aspect-ratio: 4 / 3; width: 100%; height: auto; object-fit: cover;
-    border-radius: 18px; margin-bottom: 12px; box-shadow: var(--hairline);
+  .card > * {
+    position: relative;
+    z-index: 2;
   }
+  .card:hover {
+    border-color: var(--border-strong);
+  }
+
+  .cover-frame {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 6px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
+    margin-bottom: 6px;
+  }
+
+  .cover-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  .card:hover .cover-frame img {
+    transform: scale(1.03);
+  }
+
   .media {
-    position: relative; display: grid; place-items: center; background: var(--surface-muted);
-    color: var(--brand-ink); overflow: hidden;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    border: 1px solid var(--border-subtle);
+    position: relative;
+    display: grid;
+    place-items: center;
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    overflow: hidden;
   }
+
   .monogram {
-    font-family: var(--font-display); font-weight: 900; font-stretch: 75%; font-size: 96px; line-height: 1;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 72px;
+    line-height: 1;
+    letter-spacing: -0.04em;
   }
+
   .media-badge {
-    position: absolute; bottom: 12px; left: 12px;
-    padding: 4px 12px; border-radius: var(--r-control);
-    background: rgba(255, 255, 255, 0.72); color: var(--brand-ink);
-    font-size: 13px; font-weight: 600; line-height: 1.3;
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    padding: 4px 10px;
+    border-radius: var(--r-chip);
+    background: rgba(8, 8, 8, 0.8);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
   }
-  .card p { margin: 0; }
-  .hl { display: flex; gap: 8px; align-items: flex-start; font-size: 16px; }
-  .ok { color: var(--accent-positive); display: inline-flex; margin-top: 2px; }
-  .more { align-self: flex-start; margin-top: auto; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .meta {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  .card p {
+    margin: 0;
+  }
+
+  .tagline {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .hl {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 14.5px;
+    line-height: 1.48;
+    color: #e4e4e7;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .ok {
+    color: var(--cat-green);
+    display: inline-flex;
+    flex: none;
+    margin-top: 3px;
+  }
+
+  .more {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1020px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>

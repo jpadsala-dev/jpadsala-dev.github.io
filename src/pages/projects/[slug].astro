@@ -24,16 +24,16 @@ const links = [
     <section class="head">
       <div class="wrap">
         <a class="back label-md" href={projectDetailPage.backLink.href}>{projectDetailPage.backLink.label}</a>
-        <p class="label-md meta">
+        <p class="eyebrow meta">
           {p.year} · {projectDetailPage.metaCategory}{p.role ? ` · ${p.role}` : ''}
         </p>
         <h1 class="display-lg">{p.title}</h1>
-        <p class="body-md lead">{p.tagline}</p>
+        <p class="body-md muted lead">{p.tagline}</p>
         {
           links.length > 0 && (
             <div class="links">
               {links.map((l, i) => (
-                <a class={`btn ${i === 0 ? 'btn-forest' : 'btn-glass'}`} href={l.href} target="_blank" rel="noopener">
+                <a class={`btn ${i === 0 ? 'btn-primary' : 'btn-secondary'}`} href={l.href} target="_blank" rel="noopener">
                   {l.label} <Icon name="arrow-up-right" size={16} />
                 </a>
               ))}
@@ -57,7 +57,7 @@ const links = [
         <div class="cols">
           <div class="main">
             <h2 class="title">{projectDetailPage.aboutHeading}</h2>
-            <p class="body-md">{p.summary}</p>
+            <p class="body-md muted summary">{p.summary}</p>
             {
               p.highlights.length > 0 && (
                 <>
@@ -65,8 +65,8 @@ const links = [
                   <ul class="hl">
                     {p.highlights.map((h) => (
                       <li>
-                        <span class="ok"><Icon name="check" size={20} /></span>
-                        {h}
+                        <span class="ok" aria-hidden="true"><Icon name="check" size={18} /></span>
+                        <span>{h}</span>
                       </li>
                     ))}
                   </ul>
@@ -75,7 +75,7 @@ const links = [
             }
           </div>
           <aside>
-            <h2 class="label-md muted">{projectDetailPage.stackHeading}</h2>
+            <h2 class="eyebrow">{projectDetailPage.stackHeading}</h2>
             <ul class="chips">{p.stack.map((s) => <li>{s}</li>)}</ul>
           </aside>
         </div>
@@ -98,25 +98,124 @@ const links = [
 </Base>
 
 <style>
-  .head { background: var(--hero-bg); color: var(--hero-ink); padding-block: 40px clamp(56px, 7vw, 88px); }
-  .back { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-  .meta { margin: 32px 0 20px; }
-  .lead { margin: 24px 0 0; max-width: 680px; }
-  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-  .shot { width: 100%; border-radius: var(--r-card); box-shadow: var(--hairline); margin-bottom: 56px; }
-  .cols { display: flex; flex-wrap: wrap; gap: var(--gap) 80px; }
-  .main { flex: 999 1 520px; min-width: 0; max-width: 760px; }
-  .main .title { margin: 0 0 16px; }
-  .main .body-md { margin: 0 0 48px; }
-  aside { flex: 1 1 260px; }
-  aside h2 { margin: 0 0 12px; }
-  .hl { margin: 0; padding: 0; list-style: none; }
-  .hl li { display: flex; gap: 12px; padding: 16px 0; border-top: 1px solid var(--rule); font-size: 18px; }
-  .ok { color: var(--accent-positive); flex: none; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .chips li { padding: 8px 14px; border-radius: var(--r-control); background: var(--glass); font-weight: 600; font-size: 15px; }
-  .gallery { margin-top: clamp(56px, 7vw, 88px); }
-  .gallery .title { margin: 0 0 24px; }
-  .slides { display: grid; gap: clamp(20px, 3vw, 32px); }
-  .slide { width: 100%; height: auto; border-radius: var(--r-card); box-shadow: var(--hairline); }
+  .head {
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    padding-block: 36px clamp(44px, 6vw, 72px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+  .back:hover {
+    color: var(--text-primary);
+  }
+  .meta {
+    display: block;
+    margin: 24px 0 14px;
+  }
+  .lead {
+    margin: 20px 0 0;
+    max-width: 660px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .shot {
+    width: 100%;
+    border-radius: var(--r-card);
+    border: 1px solid var(--border-strong);
+    margin-bottom: 48px;
+    background: var(--bg-surface);
+  }
+
+  .cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap) 72px;
+  }
+  .main {
+    flex: 999 1 520px;
+    min-width: 0;
+    max-width: 760px;
+  }
+  .main .title {
+    margin: 0 0 14px;
+  }
+  .summary {
+    margin: 0 0 44px;
+    color: #e4e4e7;
+  }
+
+  aside {
+    flex: 1 1 260px;
+  }
+  aside .eyebrow {
+    margin: 0 0 14px;
+  }
+
+  .hl {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hl li {
+    display: flex;
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 16.5px;
+    line-height: 1.55;
+    color: #e4e4e7;
+  }
+  .ok {
+    color: var(--cat-green);
+    flex: none;
+    margin-top: 3px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chips li {
+    padding: 6px 12px;
+    border-radius: var(--r-chip);
+    background: var(--bg-control);
+    border: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-primary);
+  }
+
+  .gallery {
+    margin-top: clamp(56px, 7vw, 84px);
+  }
+  .gallery .title {
+    margin: 0 0 24px;
+  }
+  .slides {
+    display: grid;
+    gap: clamp(20px, 3vw, 28px);
+  }
+  .slide {
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-card);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+  }
 </style>

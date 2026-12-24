@@ -3,23 +3,23 @@ import Icon from './Icon.astro';
 import { experienceSection } from '../data/profile';
 ---
 
-<section id="experience" class="section forest" aria-labelledby="experience-title">
+<section id="experience" class="section experience" aria-labelledby="experience-title">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <div>
-        <span class="eyebrow label-md">{experienceSection.eyebrow}</span>
+        <span class="eyebrow">{experienceSection.eyebrow}</span>
         <h2 id="experience-title" class="headline-md">{experienceSection.title}</h2>
       </div>
-      <p class="body-md">{experienceSection.lead}</p>
+      <p class="body-md muted">{experienceSection.lead}</p>
     </div>
 
-    <ol class="jobs">
+    <ol class="jobs" data-reveal-group>
       {
         experienceSection.jobs.map((j) => (
-          <li class="job">
-            <div class="meta label-md">
-              <span>{j.dates}</span>
-              <span>{j.place}</span>
+          <li class="job" data-reveal>
+            <div class="meta">
+              <span class="dates">{j.dates}</span>
+              <span class="place">{j.place}</span>
             </div>
             <div class="body">
               <h3 class="title">{j.role}</h3>
@@ -34,14 +34,17 @@ import { experienceSection } from '../data/profile';
                     {j.companyWork.map((w) => <li>{w}</li>)}
                     {j.companyWorkMore && (
                       <li class="more">
-                        <a href={experienceSection.caseStudiesLink.href} aria-label={`${j.companyWorkMore}${experienceSection.companyWorkMoreAriaSuffix}`}>
+                        <a
+                          href={experienceSection.caseStudiesLink.href}
+                          aria-label={`${j.companyWorkMore}${experienceSection.companyWorkMoreAriaSuffix}`}
+                        >
                           {j.companyWorkMore}
                         </a>
                       </li>
                     )}
                   </ul>
-                  <a class="case-link" href={experienceSection.caseStudiesLink.href}>
-                    {experienceSection.caseStudiesLink.label} <Icon name="arrow-right" size={18} />
+                  <a class="btn-text-arrow case-link" href={experienceSection.caseStudiesLink.href}>
+                    {experienceSection.caseStudiesLink.label} <Icon name="arrow-right" size={16} />
                   </a>
                 </div>
               )}
@@ -49,8 +52,11 @@ import { experienceSection } from '../data/profile';
           </li>
         ))
       }
-      <li class="job">
-        <div class="meta label-md"><span>{experienceSection.education.dates}</span><span>{experienceSection.educationLabel}</span></div>
+      <li class="job" data-reveal>
+        <div class="meta">
+          <span class="dates">{experienceSection.education.dates}</span>
+          <span class="place">{experienceSection.educationLabel}</span>
+        </div>
         <div class="body">
           <h3 class="title">{experienceSection.education.degree}</h3>
           <p class="company">{experienceSection.education.school}</p>
@@ -61,35 +67,133 @@ import { experienceSection } from '../data/profile';
 </section>
 
 <style>
-  .forest { background: var(--band-bg); color: var(--on-forest); }
-  .forest .eyebrow { color: var(--on-forest-muted); }
-  .forest .headline-md { color: var(--accent-lime); }
-  .section-head p { color: var(--on-forest); }
+  .experience {
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
 
-  .jobs { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule-forest); }
-  .job { display: flex; flex-wrap: wrap; gap: 16px clamp(24px, 5vw, 80px); padding: 40px 0; border-bottom: 1px solid var(--rule-forest); }
-  .meta { flex: 1 1 200px; display: flex; flex-direction: column; color: var(--on-forest-muted); }
-  .body { flex: 999 1 520px; min-width: 0; max-width: 860px; }
-  .title { color: var(--accent-lime); }
-  .company { margin: 8px 0 0; font-size: 18px; font-weight: 600; color: var(--band-strong); }
-  .bullets { margin: 20px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.5; }
-  .bullets li::marker { color: var(--accent-lime); }
+  .jobs {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border-subtle);
+  }
 
-  .work { margin-top: 28px; }
-  .work-label { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--on-forest-muted); }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .chips li { padding: 8px 14px; border-radius: var(--r-control); background: rgba(159, 232, 112, 0.12); color: var(--on-forest); font-size: 14px; font-weight: 500; }
-  .chips li.more { padding: 0; }
+  .job {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px clamp(24px, 5vw, 72px);
+    padding: clamp(30px, 3.6vw, 44px) 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .meta {
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    letter-spacing: 0.04em;
+  }
+
+  .dates {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .place {
+    color: var(--text-tertiary);
+  }
+
+  .body {
+    flex: 999 1 520px;
+    min-width: 0;
+    max-width: 860px;
+  }
+
+  .company {
+    margin: 6px 0 0;
+    font-size: 16.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .bullets {
+    margin: 18px 0 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 15.5px;
+    line-height: 1.58;
+    color: #e4e4e7;
+  }
+
+  .bullets li::marker {
+    color: var(--cat-blue);
+  }
+
+  .work {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .work-label {
+    margin: 0 0 12px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-tertiary);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chips li {
+    padding: 6px 12px;
+    border-radius: var(--r-chip);
+    background: var(--bg-control);
+    border: 1px solid var(--border-subtle);
+    color: #e4e4e7;
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+
+  .chips li.more {
+    padding: 0;
+    background: transparent;
+    border-color: rgba(59, 137, 255, 0.45);
+    color: var(--cat-blue);
+    font-weight: 600;
+  }
+
   .chips li.more a {
-    display: inline-flex; align-items: center; padding: 8px 14px;
-    color: inherit; text-decoration: none; border-radius: inherit;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    color: inherit;
+    text-decoration: none;
+    border-radius: inherit;
   }
-  .chips li.more a:hover { background: rgba(159, 232, 112, 0.16); }
+
+  .chips li.more a:hover {
+    background: rgba(59, 137, 255, 0.14);
+  }
+
   .case-link {
-    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px;
-    color: var(--accent-lime); font-weight: 600; text-underline-offset: 4px;
+    margin-top: 16px;
+    color: var(--cat-blue);
+    text-decoration-color: rgba(59, 137, 255, 0.45);
   }
-  .chips li.more { background: transparent; box-shadow: inset 0 0 0 1px rgba(159, 232, 112, 0.45); color: var(--accent-lime); font-weight: 600; }
-  .chips li.more:focus-within { outline: 3px solid var(--accent-lime); outline-offset: 3px; }
-  .chips li.more a:focus-visible { outline: none; }
 </style>

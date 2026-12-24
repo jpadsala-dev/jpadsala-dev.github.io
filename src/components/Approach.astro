@@ -5,67 +5,243 @@ import { approachSection } from '../data/profile';
 
 <section id="approach" class="section approach" aria-labelledby="approach-title">
   <div class="wrap grid">
-    <div class="media" aria-hidden="true">
-      <span class="badge">{approachSection.badge}</span>
-      <span class="big">{approachSection.stat}</span>
-      <span class="cap">{approachSection.statCaption}</span>
+    <div class="stat-card" data-spotlight data-reveal>
+      <span class="badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        {approachSection.badge}
+      </span>
+      <div class="stat-body">
+        <div class="big-row">
+          <span class="big-dot" aria-hidden="true"></span>
+          <span
+            class="big tabular-nums"
+            data-count-up="99.5"
+            data-count-decimals="1"
+            data-count-suffix="%+"
+          >
+            {approachSection.stat}
+          </span>
+        </div>
+        <span class="cap">{approachSection.statCaption}</span>
+      </div>
     </div>
 
     <div class="copy">
-      <span class="eyebrow label-md">{approachSection.eyebrow}</span>
-      <h2 id="approach-title" class="headline-md">{approachSection.title}</h2>
-      <p class="body-md muted intro">{approachSection.intro}</p>
-      <ul class="list">
+      <div data-reveal>
+        <span class="eyebrow">{approachSection.eyebrow}</span>
+        <h2 id="approach-title" class="headline-md">{approachSection.title}</h2>
+        <p class="body-md muted intro">{approachSection.intro}</p>
+      </div>
+
+      <ol class="list" data-reveal-group>
         {
-          approachSection.items.map((p) => (
-            <li>
-              <span class="ok"><Icon name="check" size={20} /></span>
-              <div>
+          approachSection.items.map((p, idx) => (
+            <li class="principle" data-spotlight data-reveal>
+              <div class="principle-head">
+                <span class="num tabular-nums">{String(idx + 1).padStart(2, '0')}</span>
+                <span class="ok" aria-hidden="true">
+                  <Icon name="check" size={16} />
+                </span>
+              </div>
+              <div class="principle-copy">
                 <h3>{p.title}</h3>
                 <p class="muted">{p.body}</p>
               </div>
             </li>
           ))
         }
-      </ul>
-      <a class="btn btn-lime" href={approachSection.cta.href}>{approachSection.cta.label} <Icon name="arrow-right" size={18} /></a>
+      </ol>
+
+      <a class="btn btn-primary" href={approachSection.cta.href}>
+        {approachSection.cta.label} <Icon name="arrow-right" size={17} />
+      </a>
     </div>
   </div>
 </section>
 
 <style>
-  .approach { background: var(--surface-muted); }
-  .grid { display: flex; gap: var(--gap) clamp(40px, 6vw, 96px); align-items: flex-start; }
-  .media {
-    position: sticky; top: calc(var(--nav-h) + 24px); /* clear the fixed header */ flex: 1 1 420px; min-width: 0; min-height: clamp(300px, 34vw, 440px); container-type: inline-size;
-    display: flex; flex-direction: column; justify-content: flex-end; gap: 12px;
-    padding: clamp(28px, 4vw, 48px); border-radius: 24px;
-    background: var(--hero-bg); color: var(--hero-ink); overflow: hidden;
+  .approach {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-canvas);
+    isolation: isolate;
   }
+
+  .grid {
+    display: flex;
+    gap: var(--gap) clamp(36px, 5vw, 72px);
+    align-items: flex-start;
+  }
+
+  .stat-card {
+    position: sticky;
+    top: calc(var(--nav-h) + 24px);
+    flex: 1 1 380px;
+    min-width: 0;
+    min-height: clamp(290px, 32vw, 410px);
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    padding: clamp(24px, 3.2vw, 38px);
+    border-radius: var(--r-card);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    --spot-color: rgba(255, 255, 255, 0.06);
+  }
+  .stat-card > * {
+    position: relative;
+    z-index: 2;
+  }
+
   .badge {
-    position: absolute; top: 24px; left: 24px;
-    padding: 8px 16px; border-radius: var(--r-control);
-    background: var(--hero-chip-bg); color: var(--hero-ink);
-    font-weight: 600; font-size: 15px; backdrop-filter: blur(8px);
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: var(--r-chip);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
   }
-  .big { font-family: var(--font-display); font-weight: 900; font-stretch: 75%; font-size: clamp(64px, 26cqi, 168px); line-height: 0.8; white-space: nowrap; }
-  .cap { color: var(--hero-ink-soft); font-size: 18px; max-width: 320px; }
 
-  .copy { flex: 999 1 480px; min-width: 0; }
-  .intro { margin: 24px 0 8px; max-width: 560px; }
-  .list { margin: 0 0 36px; padding: 0; list-style: none; }
-  .list li { display: flex; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
-  .list li:last-child { border-bottom: 0; }
-  .ok { color: var(--accent-positive); flex: none; margin-top: 2px; }
-  h3 { margin: 0 0 6px; font-size: 19px; font-weight: 600; line-height: 1.3; }
-  .list p { margin: 0; font-size: 16px; }
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #34d399;
+  }
 
-  /* Stacked layout: a pinned card would cover the list scrolling under it, so it scrolls normally.
-     Kept last so it overrides the base .media/.copy rules above. */
-  @media (max-width: 1067px) {
-    .grid { flex-direction: column; align-items: stretch; }
-    .media, .copy { flex: none; }
-    /* relative (not static) so the badge stays inside; top reset so the sticky offset doesn't push it down */
-    .media { position: relative; top: auto; }
+  .stat-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .big-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .big-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #34d399;
+    flex: none;
+  }
+
+  .big {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: clamp(52px, 20cqi, 116px);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+
+  .cap {
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 32ch;
+  }
+
+  .copy {
+    flex: 999 1 500px;
+    min-width: 0;
+  }
+
+  .intro {
+    margin: 18px 0 28px;
+    max-width: 560px;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 0 32px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .principle {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 18px;
+    padding: 20px 22px;
+    border-radius: var(--r-card);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    transition: border-color var(--settle);
+  }
+  .principle > * {
+    position: relative;
+    z-index: 2;
+  }
+  .principle:hover {
+    border-color: var(--border-strong);
+  }
+
+  .principle-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-top: 2px;
+  }
+
+  .num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--text-tertiary);
+  }
+
+  .ok {
+    color: #34d399;
+    display: inline-flex;
+  }
+
+  .principle-copy h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+  }
+
+  .principle-copy p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 1020px) {
+    .grid {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .stat-card,
+    .copy {
+      flex: none;
+    }
+    .stat-card {
+      position: relative;
+      top: auto;
+      min-height: 240px;
+    }
   }
 </style>

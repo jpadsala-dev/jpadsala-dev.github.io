@@ -1,66 +1,81 @@
 ---
 import Icon from './Icon.astro';
 import { servicesSection } from '../data/services';
+
+const accents = ['var(--cat-purple)', 'var(--cat-blue)', 'var(--cat-orange)', 'var(--cat-green)'];
 ---
 
 <section id="services" class="section services" aria-labelledby="services-title">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <div>
-        <span class="eyebrow label-md">{servicesSection.eyebrow}</span>
+        <span class="eyebrow">{servicesSection.eyebrow}</span>
         <h2 id="services-title" class="headline-md">{servicesSection.title}</h2>
       </div>
       <p class="body-md muted">{servicesSection.lead}</p>
     </div>
 
-    <ul class="grid">
+    <ul class="grid" data-reveal-group>
       {
-        servicesSection.items.map((s) => (
-          <li class="card">
-            <div class="card-top">
-              <span class="tag">{s.tag}</span>
-              <span class="timeline">{s.timeline}</span>
-            </div>
+        servicesSection.items.map((s, i) => {
+          const isFeatured = i === 1;
+          const accent = accents[i % accents.length];
+          return (
+            <li
+              class:list={['card', { featured: isFeatured }]}
+              style={`--card-accent: ${accent};`}
+              data-spotlight
+              data-reveal
+            >
+              <div class="card-bar" aria-hidden="true" />
 
-            <h3 class="title">{s.title}</h3>
-            <p class="muted summary">{s.summary}</p>
+              <div class="card-top">
+                <span class="tag">{s.tag}</span>
+                <span class="timeline">{s.timeline}</span>
+              </div>
 
-            <ul class="deliverables" aria-label={`${servicesSection.deliverablesAriaPrefix}${s.title}`}>
-              {s.deliverables.map((item) => (
-                <li>
-                  <span class="tick" aria-hidden="true">
-                    <Icon name="check" size={16} />
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+              <h3 class="title">{s.title}</h3>
+              <p class="muted summary">{s.summary}</p>
 
-            <div class="card-foot">
-              <p class="ideal">
-                <span class="ideal-label">{servicesSection.idealForLabel}</span>
-                <span>{s.idealFor}</span>
-              </p>
-              <a class="cta-link" href={servicesSection.cardCta.href}>
-                {servicesSection.cardCta.label} <Icon name="arrow-right" size={16} />
-              </a>
-            </div>
-          </li>
-        ))
+              <ul class="deliverables" aria-label={`${servicesSection.deliverablesAriaPrefix}${s.title}`}>
+                {s.deliverables.map((item) => (
+                  <li>
+                    <span class="tick" aria-hidden="true">
+                      <Icon name="check" size={16} />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="card-foot">
+                <p class="ideal">
+                  <span class="ideal-label">{servicesSection.idealForLabel}</span>
+                  <span>{s.idealFor}</span>
+                </p>
+                <a class="btn-text-arrow" href={servicesSection.cardCta.href}>
+                  {servicesSection.cardCta.label} <Icon name="arrow-right" size={15} />
+                </a>
+              </div>
+            </li>
+          );
+        })
       }
     </ul>
 
-    <div class="services-foot">
+    <div class="services-foot" data-spotlight data-reveal>
       <p class="body-md muted">{servicesSection.footer.text}</p>
-      <a class="btn btn-forest" href={servicesSection.footer.cta.href}>
-        {servicesSection.footer.cta.label} <Icon name="arrow-right" size={18} />
+      <a class="btn btn-primary" href={servicesSection.footer.cta.href}>
+        {servicesSection.footer.cta.label} <Icon name="arrow-right" size={17} />
       </a>
     </div>
   </div>
 </section>
 
 <style>
-  .services { background: var(--background); }
+  .services {
+    background: var(--bg-canvas);
+  }
 
   .grid {
     display: grid;
@@ -71,22 +86,60 @@ import { servicesSection } from '../data/services';
     list-style: none;
   }
   @media (min-width: 860px) {
-    .grid { grid-template-columns: repeat(2, 1fr); }
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 
   .card {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 16px;
-    padding: clamp(24px, 3vw, 36px);
+    padding: clamp(24px, 3vw, 34px);
     border-radius: var(--r-card);
-    background: var(--card-bg);
-    box-shadow: var(--hairline);
-    transition: box-shadow var(--settle), transform var(--settle);
+    background: var(--bg-surface);
+    border: 1px solid color-mix(in srgb, var(--card-accent) 45%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--card-accent) 32%, transparent),
+      0 0 40px -16px color-mix(in srgb, var(--card-accent) 34%, transparent);
+    --spot-color: color-mix(in srgb, var(--card-accent) 16%, transparent);
+    transition: border-color var(--settle), box-shadow var(--settle), transform var(--settle);
+  }
+  .card > :not(.card-bar) {
+    position: relative;
+    z-index: 2;
   }
   .card:hover {
-    box-shadow: 0 0 0 1.5px var(--surface-forest);
+    border-color: color-mix(in srgb, var(--card-accent) 78%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--card-accent) 45%, transparent),
+      0 0 48px -14px color-mix(in srgb, var(--card-accent) 46%, transparent);
     transform: translateY(-2px);
+  }
+
+  .card.featured {
+    background: var(--bg-elevated);
+    border-color: color-mix(in srgb, var(--card-accent) 55%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--card-accent) 38%, transparent),
+      0 0 40px -16px color-mix(in srgb, var(--card-accent) 38%, transparent);
+  }
+  .card.featured:hover {
+    border-color: color-mix(in srgb, var(--card-accent) 82%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--card-accent) 50%, transparent),
+      0 0 48px -14px color-mix(in srgb, var(--card-accent) 50%, transparent);
+  }
+
+  .card-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--card-accent);
+    z-index: 3;
   }
 
   .card-top {
@@ -96,32 +149,41 @@ import { servicesSection } from '../data/services';
     gap: 12px;
     flex-wrap: wrap;
   }
+
   .tag {
-    padding: 5px 12px;
-    border-radius: var(--r-control);
-    background: var(--surface-hero);
-    color: var(--surface-forest);
-    font-size: 13px;
+    padding: 4px 10px;
+    border-radius: var(--r-chip);
+    background: var(--bg-control);
+    border: 1px solid var(--border-subtle);
+    color: var(--card-accent);
+    font-family: var(--font-mono);
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.1px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
   }
+
   .timeline {
-    padding: 5px 12px;
-    border-radius: var(--r-control);
-    background: var(--surface-muted);
-    color: var(--text-primary);
-    font-size: 13px;
+    padding: 4px 10px;
+    border-radius: var(--r-chip);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
     font-weight: 600;
+    letter-spacing: 0.04em;
   }
 
   .card .title {
-    margin-top: 4px;
-    font-size: clamp(26px, 2.4vw, 32px);
+    margin-top: 2px;
+    font-size: clamp(22px, 2.1vw, 26px);
   }
+
   .summary {
     margin: 0;
-    font-size: 17px;
-    line-height: 1.45;
+    font-size: 15.5px;
+    line-height: 1.55;
   }
 
   .deliverables {
@@ -130,75 +192,73 @@ import { servicesSection } from '../data/services';
     gap: 10px;
     margin: 4px 0 0;
     padding: 18px 0 0;
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid var(--border-subtle);
     list-style: none;
   }
+
   .deliverables li {
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    font-size: 16px;
-    line-height: 1.4;
+    font-size: 15px;
+    line-height: 1.48;
+    color: #e4e4e7;
   }
+
   .tick {
     display: inline-flex;
     flex: none;
     margin-top: 3px;
-    color: var(--accent-positive);
+    color: var(--cat-green);
   }
 
   .card-foot {
     margin-top: auto;
     padding: 14px 16px;
-    border-radius: 18px;
-    background: var(--surface-muted);
+    border-radius: var(--r-chip);
+    background: #0b0b0d;
+    border: 1px solid var(--border-subtle);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px 16px;
     flex-wrap: wrap;
   }
+
   .ideal {
     margin: 0;
     display: flex;
     flex-direction: column;
     gap: 2px;
-    font-size: 14px;
+    font-size: 13.5px;
     line-height: 1.35;
     color: var(--text-primary);
   }
+
   .ideal-label {
-    font-size: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.1em;
     color: var(--text-tertiary);
   }
 
-  .cta-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--surface-forest);
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .cta-link:hover {
-    text-decoration: underline;
-  }
-
   .services-foot {
-    margin-top: clamp(28px, 3vw, 40px);
+    margin-top: clamp(24px, 3vw, 32px);
     padding: clamp(20px, 2.5vw, 28px) clamp(22px, 3vw, 32px);
     border-radius: var(--r-card);
-    background: var(--surface-muted);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 16px 24px;
+  }
+  .services-foot > * {
+    position: relative;
+    z-index: 2;
   }
   .services-foot p {
     margin: 0;
@@ -206,14 +266,24 @@ import { servicesSection } from '../data/services';
   }
 
   @media (max-width: 599.98px) {
-    .grid { gap: 14px; }
-    .card { padding: 20px; border-radius: 24px; gap: 14px; }
-    .services-foot { border-radius: 24px; }
-    .services-foot .btn { width: 100%; }
+    .grid {
+      gap: 14px;
+    }
+    .card {
+      padding: 20px;
+      gap: 14px;
+    }
+    .services-foot .btn {
+      width: 100%;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .card { transition: none; }
-    .card:hover { transform: none; }
+    .card {
+      transition: none;
+    }
+    .card:hover {
+      transform: none;
+    }
   }
 </style>
