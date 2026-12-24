@@ -6,7 +6,10 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="wrap">
     <div class="top">
-      <a class="wordmark" href="/">{footer.wordmark}</a>
+      <a class="wordmark" href="/">
+        <span class="jp-mark" aria-hidden="true">JP</span>
+        <span>{footer.wordmark}</span>
+      </a>
       <nav aria-label={footer.navAriaLabel}>
         <ul>
           {footer.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
@@ -20,11 +23,74 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .footer { background: var(--footer-tint); padding-block: 48px 40px; }
-  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
-  .wordmark { font-family: var(--font-display); font-weight: 900; font-stretch: 75%; font-size: clamp(40px, 4vw, 56px); line-height: 1; text-decoration: none; color: var(--brand-ink); }
-  ul { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0; padding: 0; list-style: none; }
-  ul a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 16px; color: var(--text-secondary); }
-  ul a:hover { color: var(--text-primary); }
-  .legal { margin: 24px 0 0; max-width: 760px; color: var(--text-secondary); }
+  .footer {
+    background: var(--bg-canvas);
+    border-top: 1px solid var(--border-subtle);
+    padding-block: 48px 40px;
+  }
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 40px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: clamp(22px, 2.2vw, 28px);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    text-decoration: none;
+    color: var(--text-primary);
+  }
+
+  .jp-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--r-btn);
+    background: var(--accent-blue);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 10px;
+    font-size: 15px;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  ul a:hover {
+    color: var(--text-primary);
+  }
+
+  .legal {
+    margin: 24px 0 0;
+    max-width: 780px;
+  }
 </style>

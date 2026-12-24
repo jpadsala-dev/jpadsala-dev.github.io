@@ -1,20 +1,7 @@
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/archivo/standard.css';
+@import '@webflow/design-fonts/fonts.css';
 
-/* Metric-matched fallbacks so the webfont swap does not change line breaks.
-   Ratios are advance-width of the real face vs the local face (Impact at Archivo
-   900 / width 75, Arial vs Inter 400, Arial Bold vs Inter 600). */
-@font-face {
-  font-family: 'Archivo Fallback';
-  src: local('Impact');
-  font-weight: 900;
-  font-stretch: 62% 125%;
-  font-style: normal;
-  size-adjust: 53.71%;
-  ascent-override: 163.47%;
-  descent-override: 39.10%;
-  line-gap-override: 0%;
-}
+/* Metric-matched fallbacks so webfont swap does not shift line breaks.
+   WF Visual Sans is derived in part from Inter 3.19 and strictly capped at weight 600 across the site. */
 @font-face {
   font-family: 'Inter Fallback';
   src: local('Arial');
@@ -28,7 +15,7 @@
 @font-face {
   font-family: 'Inter Fallback';
   src: local('Arial Bold');
-  font-weight: 451 900;
+  font-weight: 451 600;
   font-style: normal;
   size-adjust: 100.96%;
   ascent-override: 95.95%;
@@ -36,145 +23,377 @@
   line-gap-override: 0%;
 }
 
-/* ── Tokens: Wise design.md (superdesign.dev) ─────────────────────────────── */
+/* ── Tokens: Webflow 2026 Dark Mode ──────────────────────────────────────── */
 :root {
   /* surfaces */
-  --background: #ffffff;
-  --surface-hero: #9fe870;
-  --surface-muted: #ecf9f9;
-  --surface-forest: #163300;
-  --accent-lime: #9fe870;
-  --lime-hover: #80e142;
-  --forest-hover: #0d1f00;
-  --glass: rgba(62, 59, 7, 0.07);
-  --glass-hover: rgba(62, 59, 7, 0.12);
-  --footer-tint: rgba(22, 51, 0, 0.08);
+  --bg-canvas: #080808;
+  --bg-surface: #101012;
+  --bg-elevated: #141417;
+  --bg-control: #19191c;
+  --bg-control-hover: #232328;
+
+  /* hairlines */
+  --border-subtle: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.16);
 
   /* text */
-  --text-primary: #0e0f0c;
-  --text-secondary: #454745;
-  --text-tertiary: #6a6c6a;
-  --on-forest: #e3f0d9;
-  --on-forest-muted: #b7c9aa;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-tertiary: #8e8e96;
 
-  /* accents */
-  --accent-positive: #008026;
-  /* design.md link blue #0097C7 is 3.3:1 on white, which fails WCAG AA for body text,
-     so inline links use primary ink + underline instead. */
+  /* primary action blue */
+  --accent-blue: #146ef5;
+  --accent-blue-hover: #0f5cd1;
 
-  /* roles (what components use) */
-  --hero-bg: var(--surface-hero);
-  --hero-ink: var(--surface-forest);
-  --hero-ink-soft: var(--surface-forest);
-  --hero-chip-bg: rgba(255, 255, 255, 0.55);
-  --card-bg: var(--background);
-  --band-bg: var(--surface-forest);
-  --band-strong: #ffffff;
-  --brand-ink: var(--surface-forest);
-  --strong-bg: var(--surface-forest);
-  --strong-fg: var(--accent-lime);
-  --strong-hover: var(--forest-hover);
+  /* 5 chromatic category accents */
+  --cat-purple: #7a3dff;
+  --cat-blue: #3b89ff;
+  --cat-orange: #ff6b00;
+  --cat-pink: #ed52cb;
+  --cat-green: #00d722;
 
-  /* hairlines, never shadows */
-  --hairline: 0 0 0 1px rgba(14, 15, 12, 0.12);
-  --hairline-inset: inset 0 0 0 1px rgb(134, 134, 133);
-  --rule: rgba(14, 15, 12, 0.12);
-  --rule-forest: rgba(159, 232, 112, 0.22);
+  /* radii */
+  --r-btn: 4px;
+  --r-card: 8px;
+  --r-chip: 4px;
 
-  /* type */
-  --font-display: 'Archivo Variable', 'Archivo Fallback', sans-serif; /* stands in for Wise Sans */
-  --font-body: 'Inter Variable', 'Inter Fallback', sans-serif;
-  --font-legal: 'Times New Roman', Times, serif;
+  /* typography */
+  --font-sans: 'WF Visual Sans', 'Inter Fallback', system-ui, -apple-system, sans-serif;
+  --font-mono: 'WF Visual Sans Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* spacing & radius */
+  /* layout */
   --base: 8px;
-  --gap: 40px;
-  --section-padding: clamp(56px, 7vw, 88px);
-  --gutter: clamp(16px, 4vw, 60px);
-  --max: 1440px;
-  --r-card: 30px;
-  --r-control: 9999px;
-  --r-hairline: 2px;
-  --nav-h: 84px; /* fixed header height */
+  --gap: 32px;
+  --section-padding: clamp(64px, 7.5vw, 104px);
+  --gutter: clamp(16px, 4vw, 56px);
+  --max: 1360px;
+  --nav-h: 76px;
 
   /* motion */
-  --ease-brand: cubic-bezier(0.8, 0.05, 0.2, 0.95);
-  --settle: 0.35s var(--ease-brand);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --settle: 0.24s var(--ease-out);
 }
 
 /* ── Base ─────────────────────────────────────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
 
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+  background: var(--bg-canvas);
+}
 
 body {
   margin: 0;
-  background: var(--background);
+  background: var(--bg-canvas);
   color: var(--text-primary);
-  font-family: var(--font-body);
-  font-size: 18px;
-  line-height: 1.4;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.55;
+  font-optical-sizing: auto;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-img { max-width: 100%; display: block; }
+h1, h2, h3, h4, strong, b, th {
+  font-weight: 600;
+}
 
-a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; transition: color var(--settle), background-color var(--settle), border-color var(--settle); }
+img {
+  max-width: 100%;
+  display: block;
+}
 
-:focus-visible { outline: 3px solid var(--text-primary); outline-offset: 3px; }
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: color var(--settle), background-color var(--settle), border-color var(--settle);
+}
 
-.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding-inline: var(--gutter); }
+:focus-visible {
+  outline: 2px solid #3b89ff;
+  outline-offset: 2px;
+}
 
-.skip { position: absolute; left: 12px; top: -60px; z-index: 10; padding: 10px 16px; border-radius: var(--r-control); background: var(--surface-forest); color: var(--accent-lime); }
-.skip:focus { top: 12px; }
+::selection {
+  background: #ffffff;
+  color: #080808;
+}
 
-/* ── Type scale ───────────────────────────────────────────────────────────── */
-.display-lg, .headline-md {
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -64px;
+  z-index: 120;
+  padding: 10px 16px;
+  border-radius: var(--r-btn);
+  background: var(--accent-blue);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip:focus {
+  top: 12px;
+}
+
+/* ── Experimental pixel trail overlay ─────────────────────────────────────── */
+.pixel-trail {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 90;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* ── Scroll progress rail ─────────────────────────────────────────────────── */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 100;
+  background: var(--accent-blue);
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* ── Type scale (WF Visual Sans capped at weight 600; WF Visual Sans Mono for metadata) ─ */
+.display-lg,
+.headline-md,
+.title {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-stretch: 75%;
-  line-height: 0.9; /* spec 0.85 lets descenders hit the next line */
-  letter-spacing: -0.01em;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-variation-settings: 'opsz' 100;
+  color: var(--text-primary);
   text-wrap: balance;
 }
-.display-lg { font-size: clamp(56px, 9vw, 128px); }
-.headline-md { font-size: clamp(44px, 6vw, 80px); }
-.title { margin: 0; font-family: var(--font-display); font-weight: 900; font-stretch: 80%; font-size: clamp(28px, 3vw, 36px); line-height: 0.95; }
-.label-md { font-size: 16px; font-weight: 600; letter-spacing: 0.1px; line-height: 1.4; }
-.body-md { font-size: clamp(18px, 1.6vw, 20px); line-height: 1.4; }
-.muted { color: var(--text-secondary); }
-.legal { font-family: var(--font-legal); font-size: 13px; line-height: 1.4; }
 
-/* ── Buttons: every control is a pill ─────────────────────────────────────── */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 48px; padding: 8px 22px;
-  border: 0; border-radius: var(--r-control);
-  font: 600 16px/1 var(--font-body); letter-spacing: 0.1px;
-  text-decoration: none; cursor: pointer; white-space: nowrap;
-  transition: color var(--settle), background-color var(--settle), box-shadow var(--settle);
+.display-lg {
+  font-size: clamp(44px, 6.2vw, 80px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
 }
-.btn-lime { background: var(--accent-lime); color: var(--surface-forest); }
-.btn-lime:hover { background: var(--lime-hover); color: var(--forest-hover); }
-.btn-forest { background: var(--strong-bg); color: var(--strong-fg); }
-.btn-forest:hover { background: var(--strong-hover); }
-.btn-glass { background: var(--glass); color: var(--text-primary); padding-inline: 16px 18px; }
-.btn-glass:hover { background: var(--glass-hover); }
-.btn-outline { background: transparent; color: var(--text-primary); box-shadow: inset 0 0 0 1.5px var(--text-primary); }
-.btn-outline:hover { background: var(--text-primary); color: var(--background); }
-.btn-sm { min-height: 44px; padding: 6px 16px; font-size: 15px; }
-.btn-xl { min-height: 72px; padding: 19px 28px; font-size: clamp(17px, 2vw, 20px); }
+
+.headline-md {
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.title {
+  font-size: clamp(21px, 2vw, 26px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.label-md {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  color: var(--text-tertiary);
+}
+
+.body-md {
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.6;
+}
+
+.muted {
+  color: var(--text-secondary);
+}
+
+.legal {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-tertiary);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Buttons: crisp 4px radius controls ───────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--r-btn);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--settle), background-color var(--settle), border-color var(--settle), transform var(--settle);
+}
+
+.btn-primary {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: var(--text-primary);
+}
+.btn-primary:hover {
+  background: var(--accent-blue-hover);
+  border-color: var(--accent-blue-hover);
+}
+
+.btn-secondary {
+  background: var(--bg-control);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+.btn-secondary:hover {
+  background: var(--bg-control-hover);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+.btn-text-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+  text-underline-offset: 5px;
+  white-space: nowrap;
+  transition: color var(--settle), text-decoration-color var(--settle);
+}
+.btn-text-arrow :global(svg),
+.btn-text-arrow svg {
+  transition: transform var(--settle);
+}
+.btn-text-arrow:hover {
+  color: var(--cat-blue);
+  text-decoration-color: var(--cat-blue);
+}
+.btn-text-arrow:hover :global(svg),
+.btn-text-arrow:hover svg {
+  transform: translateX(3px);
+}
 
 /* ── Sections ─────────────────────────────────────────────────────────────── */
-.section { padding-block: var(--section-padding); }
-.section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; margin-bottom: clamp(32px, 4vw, 56px); }
-.section-head p { margin: 0; max-width: 520px; }
-.eyebrow { display: inline-block; margin-bottom: 18px; color: var(--text-secondary); }
+.section {
+  padding-block: var(--section-padding);
+  background: var(--bg-canvas);
+}
 
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 40px;
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+
+.section-head p {
+  margin: 0;
+  max-width: 520px;
+}
+
+/* ── Radial cursor spotlight on interactive cards ─────────────────────────── */
+[data-spotlight] {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-spotlight]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    520px circle at var(--mx, -500px) var(--my, -500px),
+    var(--spot-color, rgba(255, 255, 255, 0.065)),
+    transparent 65%
+  );
+  z-index: 1;
+}
+
+@media (pointer: fine) {
+  [data-spotlight]:hover::before {
+    opacity: 1;
+  }
+}
+
+/* ── Reveal safety: SSR stays visible unless motion-ready is active ───────── */
+html.motion-ready [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* ── Reduced Motion ───────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; animation: none !important; }
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  html.motion-ready [data-reveal]:not(.is-revealed) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .scroll-progress,
+  .pixel-trail {
+    display: none;
+  }
+  [data-spotlight]::before {
+    display: none;
+  }
 }

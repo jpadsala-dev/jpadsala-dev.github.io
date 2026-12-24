@@ -14,6 +14,7 @@ const links = nav.links.map((l) => ({ href: `${p}${l.hash}`, label: l.label }));
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="wordmark" href="/" aria-label={nav.wordmarkAriaLabel}>
+      <span class="jp-mark" aria-hidden="true">JP</span>
       <!-- "JP" by default; each initial unrolls into its word (J→Jay, P→Padsala) once .show-name is on. -->
       <span class="wm" aria-hidden="true"
         >{nav.wordmarkParts.firstInitial}<span class="unroll"><span>{nav.wordmarkParts.firstRest}</span></span><span class="unroll gap"><span>&nbsp;</span></span
@@ -26,10 +27,17 @@ const links = nav.links.map((l) => ({ href: `${p}${l.hash}`, label: l.label }));
       </ul>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-glass btn-icon" href={nav.resume.href} target="_blank" rel="noopener" aria-label={nav.resume.ariaLabel} title={nav.resume.title}>
-        <Icon name="download" size={20} />
+      <a
+        class="btn btn-secondary btn-icon"
+        href={nav.resume.href}
+        target="_blank"
+        rel="noopener"
+        aria-label={nav.resume.ariaLabel}
+        title={nav.resume.title}
+      >
+        <Icon name="download" size={18} />
       </a>
-      <a class="btn btn-forest btn-sm" href={`${p}${nav.cta.hash}`}>{nav.cta.label}</a>
+      <a class="btn btn-primary btn-sm" href={`${p}${nav.cta.hash}`}>{nav.cta.label}</a>
     </div>
   </div>
 </header>
@@ -37,10 +45,13 @@ const links = nav.links.map((l) => ({ href: `${p}${l.hash}`, label: l.label }));
 {!home && <div class="nav-spacer" aria-hidden="true"></div>}
 
 <script>
-  // Transparent over the hero; frosted once the page scrolls.
-  // Once the first section after the hero (#services, falling back to #work) reaches the header, "jp" becomes the full name.
+  // Transparent over the hero; frosted dark obsidian once the page scrolls.
+  // Once the first section after the hero (#audience, falling back to #services / #work) reaches the header, "JP" unrolls to "Jay Padsala".
   const nav = document.querySelector<HTMLElement>('.nav');
-  const firstSection = document.getElementById('services') ?? document.getElementById('work');
+  const firstSection =
+    document.getElementById('audience') ??
+    document.getElementById('services') ??
+    document.getElementById('work');
   const update = () => {
     if (!nav) return;
     nav.classList.toggle('is-scrolled', window.scrollY > 8);
@@ -53,57 +64,143 @@ const links = nav.links.map((l) => ({ href: `${p}${l.hash}`, label: l.label }));
 
 <style>
   .nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
     background: transparent;
-    transition: background-color var(--settle), box-shadow var(--settle);
+    border-bottom: 1px solid transparent;
+    transition: background-color var(--settle), border-color var(--settle);
   }
   .nav.is-scrolled {
-    background: rgba(159, 232, 112, 0.82); /* --surface-hero at 82% */
+    background: rgba(8, 8, 8, 0.84);
     -webkit-backdrop-filter: blur(14px) saturate(1.2);
             backdrop-filter: blur(14px) saturate(1.2);
-    box-shadow: 0 1px 0 rgba(22, 51, 0, 0.12);
+    border-bottom-color: var(--border-subtle);
   }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .nav.is-scrolled { background: var(--hero-bg); }
+    .nav.is-scrolled {
+      background: var(--bg-canvas);
+    }
   }
-  .nav-spacer { height: var(--nav-h); }
-  .nav-inner { display: flex; align-items: center; gap: 24px; min-height: var(--nav-h); }
+  .nav-spacer {
+    height: var(--nav-h);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: var(--nav-h);
+  }
+
   .wordmark {
-    font-family: var(--font-display); font-weight: 900; font-stretch: 75%;
-    font-size: clamp(26px, 2.2vw, 32px); line-height: 1; letter-spacing: -0.005em; text-decoration: none;
-    color: var(--hero-ink); margin-right: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    color: var(--text-primary);
+    margin-right: auto;
     white-space: nowrap;
   }
+
+  .jp-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--r-btn);
+    background: var(--accent-blue);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    flex: none;
+  }
+
   /* Left-to-right reveal: each tail sits in a one-column grid whose track grows from 0fr to 1fr,
      so its letters are uncovered from the left as the box widens. */
-  .wm { display: inline-flex; align-items: baseline; }
+  .wm {
+    display: inline-flex;
+    align-items: baseline;
+  }
   .unroll {
-    display: inline-grid; grid-template-columns: 0fr;
-    transition: grid-template-columns 0.6s cubic-bezier(0.22, 1, 0.36, 1); /* ease-out: starts moving at once */
+    display: inline-grid;
+    grid-template-columns: 0fr;
+    transition: grid-template-columns 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .unroll > span {
-    min-width: 0; overflow-x: clip; overflow-y: visible; /* clip sideways only, so the "y" descender survives */
-    opacity: 0; transition: opacity 0.4s ease;
+    min-width: 0;
+    overflow-x: clip;
+    overflow-y: visible;
+    opacity: 0;
+    transition: opacity 0.35s ease;
   }
-  .late { transition-delay: 0.12s; }
-  .late > span { transition-delay: 0.12s; }
-  .show-name .unroll { grid-template-columns: 1fr; }
-  .show-name .unroll > span { opacity: 1; }
+  .late {
+    transition-delay: 0.1s;
+  }
+  .late > span {
+    transition-delay: 0.1s;
+  }
+  .show-name .unroll {
+    grid-template-columns: 1fr;
+  }
+  .show-name .unroll > span {
+    opacity: 1;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .unroll, .unroll > span { transition: none; }
+    .unroll,
+    .unroll > span {
+      transition: none;
+    }
   }
-  ul { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+
+  ul {
+    display: flex;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
   ul a {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
-    border-radius: var(--r-control); font-weight: 600; font-size: 16px;
-    text-decoration: none; color: var(--hero-ink);
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: var(--r-btn);
+    font-weight: 500;
+    font-size: 15px;
+    text-decoration: none;
+    color: var(--text-secondary);
   }
-  ul a:hover { background: var(--glass); }
-  .nav-actions { display: flex; align-items: center; gap: 8px; }
-  /* Round icon-only button, same 44px height as "Get in touch". */
-  .btn-icon { width: 44px; min-height: 44px; height: 44px; padding: 0; flex: none; }
+  ul a:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-icon {
+    width: 38px;
+    min-height: 38px;
+    height: 38px;
+    padding: 0;
+    flex: none;
+  }
 
   @media (max-width: 860px) {
-    nav { display: none; }
+    nav {
+      display: none;
+    }
   }
 </style>

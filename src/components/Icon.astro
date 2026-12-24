@@ -5,7 +5,7 @@ interface Props {
   label?: string;
 }
 const { name, size = 20, label } = Astro.props;
-const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' };
+const a11y = label ? { role: 'img' as const, 'aria-label': label } : { 'aria-hidden': 'true' as const };
 ---
 
 <svg
@@ -14,7 +14,7 @@ const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'tr
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
-  stroke-width="2.25"
+  stroke-width="1.85"
   stroke-linecap="round"
   stroke-linejoin="round"
   {...a11y}

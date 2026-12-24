@@ -1,78 +1,105 @@
 ---
 import Icon from './Icon.astro';
-import { hero } from '../data/profile';
-
+import { hero, releaseCard } from '../data/profile';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <!-- Decorative looping background (public/media/hero-bg.*). Started by script below unless reduced motion is on. -->
-  <video
-    class="hero-bg"
-    width="1920"
-    height="1080"
-    muted
-    loop
-    playsinline
-    preload="metadata"
-    poster="/media/hero-bg-poster.jpg"
-    aria-hidden="true"
-    tabindex="-1"
-  >
-    <source src="/media/hero-bg.webm" type="video/webm" />
-    <source src="/media/hero-bg.mp4" type="video/mp4" />
-  </video>
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-grid-reveal" aria-hidden="true"></div>
 
-  <div class="wrap hero-grid">
+  <div class="wrap hero-layout">
     <div class="hero-copy">
-      <p class="label-md where">{hero.eyebrow}</p>
-      <h1 id="hero-title" class="display-lg">{hero.title}</h1>
-      <p class="tagline">{hero.tagline}</p>
-      <p class="body-md lead">{hero.lead}</p>
+      <p class="eyebrow hero-eyebrow">
+        <span class="live-dot" aria-hidden="true"></span>
+        {hero.eyebrow}
+      </p>
+
+      <h1 id="hero-title" class="display-lg hero-title">
+        <span class="line-mask"><span data-hero-line>{hero.title}</span></span>
+      </h1>
+
+      <p class="tagline">
+        <span class="line-mask"><span data-hero-line>{hero.tagline}</span></span>
+      </p>
+
+      <p class="body-md muted lead">{hero.lead}</p>
+
       <div class="ctas">
-        <a class="btn btn-forest" href={hero.ctas.primary.href}>{hero.ctas.primary.label} <Icon name="arrow-right" size={18} /></a>
-        <a class="btn btn-glass" href={hero.ctas.secondary.href} target="_blank" rel="noopener"><Icon name="arrow-up-right" size={18} /> {hero.ctas.secondary.label}</a>
+        <a class="btn btn-primary" href={hero.ctas.primary.href}>
+          {hero.ctas.primary.label} <Icon name="arrow-right" size={17} />
+        </a>
+        <a class="btn btn-secondary" href={hero.ctas.secondary.href} target="_blank" rel="noopener">
+          <Icon name="arrow-up-right" size={17} /> {hero.ctas.secondary.label}
+        </a>
       </div>
+
+      <dl class="proof-stats" aria-label="Key delivery metrics">
+        <div class="proof-item">
+          <dt>{hero.card.appsReleasedLabel}</dt>
+          <dd class="tabular-nums" data-count-up="15" data-count-suffix="+">{releaseCard.appsReleased}</dd>
+        </div>
+        <div class="proof-item">
+          <dt>Crash-free users</dt>
+          <dd class="proof-with-dot">
+            <span class="emerald-dot" aria-hidden="true"></span>
+            <span class="tabular-nums" data-count-up="99.5" data-count-decimals="1" data-count-suffix="%+">
+              {releaseCard.crashFree}
+            </span>
+          </dd>
+        </div>
+        <div class="proof-item">
+          <dt>Typical MVP</dt>
+          <dd class="tabular-nums" data-count-up="3" data-count-suffix=" weeks">3 weeks</dd>
+        </div>
+      </dl>
     </div>
 
-    <aside class="card" aria-label={hero.card.ariaLabel}>
-      <div class="row">
+    <aside class="spec-card" aria-label={hero.card.ariaLabel} data-spotlight data-hero-card>
+      <div class="spec-head">
         <div>
-          <span class="row-label">{hero.card.platformsLabel}</span>
-          <span class="row-value">{hero.card.platforms}</span>
+          <span class="spec-label">{hero.card.platformsLabel}</span>
+          <span class="spec-value">{hero.card.platforms}</span>
         </div>
-        <span class="chip">{hero.card.codebaseChip}</span>
+        <span class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          {hero.card.codebaseChip}
+        </span>
       </div>
 
-      <p class="rate">{hero.card.experienceSummary}</p>
+      <p class="spec-exp">{hero.card.experienceSummary}</p>
 
-      <div class="row field">
-        <div>
-          <span class="row-label">{hero.card.appsReleasedLabel}</span>
-          <span class="row-num">{hero.card.appsReleased}</span>
+      <div class="spec-rows">
+        <div class="spec-row">
+          <div>
+            <span class="spec-label">{hero.card.appsReleasedLabel}</span>
+            <span class="spec-num tabular-nums">{hero.card.appsReleased}</span>
+          </div>
+          <span class="spec-note">{hero.card.appsReleasedNote}</span>
         </div>
-        <span class="row-note">{hero.card.appsReleasedNote}</span>
-      </div>
 
-      <div class="row field">
-        <div>
-          <span class="row-label">{hero.card.deliveryLabel}</span>
-          <span class="row-value">{hero.card.deliveryValue}</span>
+        <div class="spec-row">
+          <div>
+            <span class="spec-label">{hero.card.deliveryLabel}</span>
+            <span class="spec-value">{hero.card.deliveryValue}</span>
+          </div>
+        </div>
+
+        <div class="crash-banner">
+          <span class="tick" aria-hidden="true"><Icon name="check" size={14} /></span>
+          <span>
+            <strong class="tabular-nums">{hero.card.crashFree}</strong> {hero.card.crashFreeNote}
+          </span>
+        </div>
+
+        <div class="pipeline-strip">
+          <span class="spec-label">{hero.card.pipelineLabel}</span>
+          <span class="pipeline-value">{hero.card.pipelineValue}</span>
         </div>
       </div>
 
-      <div class="banner">
-        <span class="tick"><Icon name="check" size={16} /></span>
-        <span><strong>{hero.card.crashFree}</strong> {hero.card.crashFreeNote}</span>
-      </div>
-
-      <div class="row field">
-        <div>
-          <span class="row-label">{hero.card.pipelineLabel}</span>
-          <span class="row-value">{hero.card.pipelineValue}</span>
-        </div>
-      </div>
-
-      <a class="btn btn-forest send" href={hero.card.cta.href}>{hero.card.cta.label} <Icon name="arrow-right" size={18} /></a>
+      <a class="btn btn-primary spec-cta" href={hero.card.cta.href}>
+        {hero.card.cta.label} <Icon name="arrow-right" size={17} />
+      </a>
     </aside>
   </div>
 
@@ -89,209 +116,440 @@ import { hero } from '../data/profile';
   </div>
 </section>
 
-<script>
-  // Play the background loop only when the visitor hasn't asked for reduced motion;
-  // otherwise the poster frame stays as a still background.
-  const video = document.querySelector<HTMLVideoElement>('.hero-bg');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  // A frame where the phone outline is fully drawn (it fades in ~2s and out ~10s of the 12s loop).
-  const STILL_AT = 6;
-  const sync = () => {
-    if (!video) return;
-    if (reduce.matches) {
-      // Hold a still frame with the phone instead of the phone-less poster. Browsers keep showing
-      // the poster until playback has started once, so start it and pause straight away.
-      video.currentTime = STILL_AT;
-      video.play().then(() => { video.pause(); video.currentTime = STILL_AT; }).catch(() => video.pause());
-    } else video.play().catch(() => {});
-  };
-  sync();
-  reduce.addEventListener('change', sync);
-
-  // Side-by-side layout: scale and move the video so its phone outline frames the "At a glance" card.
-  // The card keeps its place in the layout; the video follows it. Stacked layouts keep the plain cover fit.
-  const hero = document.querySelector<HTMLElement>('.hero');
-  const card = document.querySelector<HTMLElement>('.hero .card');
-  // CSS anchors place the phone on the first frame. This script only runs where anchors are missing,
-  // and the video stays hidden until .is-framed so the move is not a layout shift.
-  const anchorFramed = CSS.supports('anchor-name: --glance') && CSS.supports('top: anchor(top)');
-  const VIDEO = { w: 1920, h: 1080 };
-  // Phone's screen area inside the outline, in video pixels. The outline's stroke runs x 1293–1686,
-  // y 153–926 with ~58px corner radius; the screen sits 20px inside it, so r = 58 − 20 keeps the corners concentric.
-  const SCREEN = { x: 1313, y: 212, w: 353, r: 38 };
-  const wide = window.matchMedia('(min-width: 360px)'); // keep in sync with the CSS breakpoint for the framed card
-  const frame = () => {
-    if (!video || !hero || !card) return;
-    if (!wide.matches) {
-      hero.classList.remove('is-framed');
-      video.style.removeProperty('width'); video.style.removeProperty('height');
-      video.style.removeProperty('left'); video.style.removeProperty('top');
-      return;
-    }
-    hero.classList.add('is-framed');
-    const h = hero.getBoundingClientRect();
-    const c = card.getBoundingClientRect();
-    const s = c.width / SCREEN.w;
-    video.style.width = `${VIDEO.w * s}px`;
-    video.style.height = `${VIDEO.h * s}px`;
-    video.style.left = `${c.left - h.left - SCREEN.x * s}px`;
-    video.style.top = `${c.top - h.top - SCREEN.y * s}px`;
-    card.style.setProperty('--screen-r', `${SCREEN.r * s}px`);
-  };
-  if (!anchorFramed && hero && card) {
-    new ResizeObserver(frame).observe(hero);
-    new ResizeObserver(frame).observe(card);
-    wide.addEventListener('change', frame);
-    frame();
-  }
-</script>
-
 <style>
   .hero {
-    position: relative; isolation: isolate; overflow: hidden;
-    background: var(--hero-bg); color: var(--hero-ink);
-    padding-top: var(--nav-h); /* room for the floating header, which the video runs behind */
-    padding-bottom: 28px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    padding-top: var(--nav-h);
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border-subtle);
   }
-  .hero-bg {
-    position: absolute; inset: 0; z-index: -1;
-    width: 100%; height: 100%;
-    object-fit: cover; object-position: 70% 50%;
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
     pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 100%);
+            mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 100%);
   }
-  .hero-grid {
-    display: flex; flex-wrap: wrap; align-items: center;
-    gap: var(--gap) clamp(40px, 6vw, 96px);
-    padding-block: clamp(48px, 7vw, 96px) clamp(48px, 6vw, 72px);
+
+  .hero-grid-reveal {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(
+      280px circle at var(--hx, -999px) var(--hy, -999px),
+      #000 0%,
+      transparent 75%
+    );
+            mask-image: radial-gradient(
+      280px circle at var(--hx, -999px) var(--hy, -999px),
+      #000 0%,
+      transparent 75%
+    );
   }
-  .hero-copy { flex: 999 1 520px; min-width: 0; }
-  .where { margin: 0 0 20px; color: var(--hero-ink-soft); }
+
+  @media (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .hero-grid-reveal {
+      display: none;
+    }
+  }
+
+  .hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 440px);
+    align-items: center;
+    gap: clamp(36px, 5vw, 72px);
+    padding-block: clamp(44px, 6vw, 84px) clamp(44px, 5.5vw, 68px);
+  }
+
+  .hero-copy {
+    min-width: 0;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 18px;
+    color: var(--text-secondary);
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #34d399;
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.45);
+    flex: none;
+  }
+
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+    margin-bottom: -0.06em;
+  }
+
+  .line-mask > span {
+    display: block;
+  }
+
+  .hero-title {
+    margin: 0;
+  }
+
   .tagline {
-    margin: 24px 0 0; font-size: clamp(22px, 2.4vw, 30px); font-weight: 600;
-    line-height: 1.2; letter-spacing: -0.01em;
+    margin: 20px 0 0;
+    font-size: clamp(20px, 2.15vw, 26px);
+    font-weight: 600;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    max-width: 34ch;
   }
-  .lead { margin: 16px 0 0; max-width: 38rem; color: var(--hero-ink-soft); }
-  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 
-  /* calculator-style panel: flat, white, inset-hairline rows */
-  .card {
-    flex: 1 1 360px; max-width: 480px; min-width: 0;
-    background: var(--card-bg); color: var(--text-primary);
-    padding: 24px; display: flex; flex-direction: column; gap: 12px;
+  .lead {
+    margin: 16px 0 0;
+    max-width: 58ch;
   }
-  .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; }
-  .row > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .field { box-shadow: var(--hairline-inset); border-radius: var(--r-hairline); }
-  .row-label { font-size: 14px; color: var(--text-tertiary); }
-  .row-value { font-weight: 600; font-size: 18px; }
-  .row-num { font-family: var(--font-display); font-weight: 900; font-stretch: 75%; font-size: 48px; line-height: 0.9; }
-  .row-note { font-size: 14px; color: var(--text-secondary); text-align: right; max-width: 170px; }
-  .chip { background: var(--glass); border-radius: var(--r-control); padding: 8px 14px; font-size: 14px; font-weight: 600; white-space: nowrap; }
-  .rate { margin: 0; align-self: flex-start; padding: 6px 12px; border-radius: var(--r-control); background: var(--surface-muted); font-size: 14px; font-weight: 600; }
-  .banner {
-    display: flex; gap: 10px; align-items: flex-start; padding: 12px 16px;
-    background: var(--surface-hero); color: var(--surface-forest); font-size: 15px;
-  }
-  .tick { display: inline-flex; padding: 3px; border-radius: 50%; background: var(--surface-forest); color: var(--accent-lime); margin-top: 1px; }
-  .send { width: 100%; margin-top: 8px; }
 
-  /* Continuous marquee: two identical sets slide left by exactly one set's width, then loop. */
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  /* Inline proof stats */
+  .proof-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 24px;
+    margin: 36px 0 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-subtle);
+    max-width: 540px;
+  }
+
+  .proof-item {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 4px;
+  }
+
+  .proof-item dt {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-tertiary);
+  }
+
+  .proof-item dd {
+    margin: 0;
+    font-size: clamp(22px, 2.2vw, 28px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+  }
+
+  .proof-item dd.proof-with-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .emerald-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #34d399;
+    flex: none;
+  }
+
+  /* Release Spec Card */
+  .spec-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-card);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    --spot-color: rgba(20, 110, 245, 0.11);
+  }
+
+  .spec-card > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  .spec-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .spec-head > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .spec-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-tertiary);
+  }
+
+  .spec-value {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 10px;
+    border-radius: var(--r-chip);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #34d399;
+  }
+
+  .spec-exp {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding: 8px 12px;
+    border-radius: var(--r-chip);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .spec-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .spec-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: var(--r-chip);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .spec-row > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .spec-num {
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+
+  .spec-note {
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--text-secondary);
+    text-align: right;
+    max-width: 175px;
+  }
+
+  .crash-banner {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    border-radius: var(--r-chip);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .crash-banner strong {
+    color: var(--text-primary);
+  }
+
+  .tick {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--r-chip);
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    color: #34d399;
+    flex: none;
+    margin-top: 1px;
+  }
+
+  .pipeline-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    border-radius: var(--r-chip);
+    background: #0b0b0d;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .pipeline-value {
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 0.02em;
+  }
+
+  .spec-cta {
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  /* Continuous monospace marquee */
   .rail-wrap {
     overflow: hidden;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
             mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   }
+
   .rail-track {
-    display: flex; width: max-content;
-    animation: rail-scroll 45s linear infinite;
+    display: flex;
+    width: max-content;
+    animation: rail-scroll 44s linear infinite;
   }
+
   .rail-wrap:hover .rail-track,
-  .rail-wrap:focus-within .rail-track { animation-play-state: paused; }
-  /* Trailing padding equals the gap so the seam between the two sets matches the chip spacing. */
+  .rail-wrap:focus-within .rail-track {
+    animation-play-state: paused;
+  }
+
   .rail {
-    display: flex; gap: 10px; margin: 0; list-style: none;
-    padding: 4px 10px 4px 0;
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    list-style: none;
+    padding: 4px 8px 4px 0;
   }
+
   @keyframes rail-scroll {
-    to { transform: translateX(-50%); }
+    to {
+      transform: translateX(-50%);
+    }
   }
 
-  /* No motion requested: fall back to the static, swipeable rail. */
-  @media (prefers-reduced-motion: reduce) {
-    .rail-wrap { overflow-x: auto; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; }
-    .rail-wrap::-webkit-scrollbar { display: none; }
-    .rail-track { animation: none; min-width: 100%; }
-    .rail { padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); }
-    .rail-dup { display: none; }
-  }
   .rail li {
-    border-radius: var(--r-control); padding: 10px 18px;
-    background: var(--hero-chip-bg); font-weight: 600; font-size: 15px; white-space: nowrap;
+    border-radius: var(--r-chip);
+    padding: 7px 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
   }
 
-  /* 360px and up: the card becomes the phone's screen (the script sizes the video around it).
-     Narrower than that there's no room for the phone around a readable card, so it stays a plain card. */
-  @media (min-width: 360px) {
-    .card {
-      flex: none; width: clamp(320px, 18vw, 340px);
-      /* Locked to the phone screen so font swap and the extra row can't resize the card. */
-      height: calc(clamp(320px, 18vw, 340px) * 694 / 353);
-      aspect-ratio: 353 / 694;
-      min-height: 0;
-      overflow: hidden;
-      border-radius: var(--screen-r, 34px);
-      padding: 20px 18px;
-      anchor-name: --glance;
+  @media (prefers-reduced-motion: reduce) {
+    .rail-wrap {
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-mask-image: none;
+      mask-image: none;
     }
-    /* Without anchors the script frames the video; keep it invisible until that class lands. */
-    :global(html.no-anchor) .hero-bg { visibility: hidden; }
-    :global(html.no-anchor) .hero.is-framed .hero-bg { visibility: visible; }
-    .row { padding: 12px 14px; gap: 10px; }
-    .row:first-child .row-value { white-space: nowrap; } /* keep "iOS + Android" on one line */
-    .row-note { display: none; } /* too narrow for the side note inside the phone */
-    .send { margin-top: auto; }
-    /* Once the video is scaled to fit the phone it may not reach every edge; fade its edges into the hero colour. */
-    .is-framed .hero-bg {
-      inset: auto; object-fit: fill;
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent);
-      -webkit-mask-composite: source-in;
-              mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent);
-              mask-composite: intersect;
+    .rail-wrap::-webkit-scrollbar {
+      display: none;
     }
-    /* Same geometry as the script (SCREEN), resolved during first layout so the video does not jump. */
-    @supports (anchor-name: --glance) {
-      .hero-bg {
-        position-anchor: --glance;
-        inset: auto;
-        object-fit: fill;
-        width: calc(anchor-size(--glance width) * 1920 / 353);
-        height: calc(anchor-size(--glance width) * 1080 / 353);
-        left: calc(anchor(--glance left) - anchor-size(--glance width) * 1313 / 353);
-        top: calc(anchor(--glance top) - anchor-size(--glance width) * 212 / 353);
-        -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent);
-        -webkit-mask-composite: source-in;
-                mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent);
-                mask-composite: intersect;
-      }
+    .rail-track {
+      animation: none;
+      min-width: 100%;
+    }
+    .rail {
+      padding-inline: var(--gutter);
+    }
+    .rail-dup {
+      display: none;
     }
   }
-  /* Side by side from 1024px. */
-  @media (min-width: 1024px) {
-    .hero-grid { flex-wrap: nowrap; }
+
+  @media (max-width: 980px) {
+    .hero-layout {
+      grid-template-columns: 1fr;
+    }
+    .spec-card {
+      max-width: 520px;
+    }
   }
-  /* Stacked: copy, then the card. The phone is centred so its outline never runs off the screen edge. */
-  @media (max-width: 1023px) {
-    .hero-grid { flex-direction: column; align-items: stretch; }
-    .hero-copy, .card { flex: none; }
-    .card { align-self: center; }
-  }
-  /* Stacked + framed: the phone outline rises ~53px above the card, so leave room for it below the buttons. */
-  @media (min-width: 360px) and (max-width: 1023px) {
-    .hero-grid { row-gap: 80px; }
-  }
-  /* Plain full-width card on the narrowest screens. */
-  @media (max-width: 359px) {
-    .card { align-self: stretch; padding: 16px; }
-    .row-note { display: none; }
+
+  @media (max-width: 560px) {
+    .proof-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .proof-item dd {
+      font-size: 20px;
+    }
+    .spec-card {
+      padding: 18px;
+    }
+    .spec-note {
+      max-width: 130px;
+      font-size: 12px;
+    }
   }
 </style>

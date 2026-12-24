@@ -27,13 +27,14 @@ const loadAnalytics = import.meta.env.PROD && cfBeaconToken !== '';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#9FE870" />
+    <meta name="theme-color" content="#080808" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -48,11 +49,6 @@ const loadAnalytics = import.meta.env.PROD && cfBeaconToken !== '';
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage.href} />
     <meta name="twitter:image:alt" content={siteMeta.ogImageAlt} />
-    <script is:inline>
-      if (!(CSS.supports('anchor-name: --glance') && CSS.supports('top: anchor(top)'))) {
-        document.documentElement.classList.add('no-anchor');
-      }
-    </script>
     {loadAnalytics && (
       <script
         is:inline
@@ -63,7 +59,13 @@ const loadAnalytics = import.meta.env.PROD && cfBeaconToken !== '';
     )}
   </head>
   <body>
+    <canvas class="pixel-trail" aria-hidden="true"></canvas>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <a class="skip" href="#main">{siteMeta.skipToContent}</a>
     <slot />
+    <script>
+      import '../scripts/motion';
+      import '../scripts/pixelTrail';
+    </script>
   </body>
 </html>
