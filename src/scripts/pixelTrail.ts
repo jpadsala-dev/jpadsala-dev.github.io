@@ -34,30 +34,90 @@ const HALO_LIFETIME_MS = 230;
 const BURST_LIFETIME_MS = 300;
 const MAX_ACTIVE_CELLS = 1800;
 
+const EXCLUDED_SELECTOR = [
+  '[data-spotlight]',
+  '.cat-card',
+  '.card',
+  '.spec-card',
+  '.stat-card',
+  '.principle',
+  '.tile',
+  '.path',
+  '.services-foot',
+  '.empty',
+  '.shot',
+  '.slide',
+  '.btn',
+  'button',
+  '.tabs-bar',
+  '.tab-btn',
+  '.chips > li',
+  '.badge',
+  '.status-pill',
+  '.panel-badge',
+  '.media-badge',
+  '.tag',
+  '.path-tag',
+  '.jp-mark',
+].join(', ');
+
+const LAYOUT_TAGS = new Set([
+  'HTML',
+  'BODY',
+  'MAIN',
+  'SECTION',
+  'FOOTER',
+  'HEADER',
+  'NAV',
+  'CANVAS',
+  'VIDEO',
+  'SCRIPT',
+  'STYLE',
+  'LINK',
+  'META',
+]);
+
+// Dim trail brightness when the pointer approaches non-card text or selects text.
+const TEXT_SELECTOR =
+  'h1, h2, h3, h4, h5, h6, p, li, dt, dd, blockquote, figcaption, label, a';
+const TEXT_PROXIMITY_PX = 56;
+const TEXT_MIN_BRIGHTNESS = 0.22;
+const SELECTION_BRIGHTNESS = 0.1;
+
+function hasVisibleBackground(style: CSSStyleDeclaration): boolean {
+  const bg = style.backgroundColor;
+  if (bg && bg !== 'transparent' && bg !== 'rgba(0, 0, 0, 0)') {
+    const match = bg.match(/rgba?\([^)]*,\s*([0-9.]+)\s*\)$/);
+    if (!match || parseFloat(match[1]) > 0.01) return true;
+  }
+  return style.backgroundImage !== 'none';
+}
+
 function cellHash(col: number, row: number): number {
   const n = Math.sin(col * 127.1 + row * 311.7) * 43758.5453123;
   return n - Math.floor(n);
 }
 
-function drawRoundedChunk(
+function drawRoundedRect(
   ctx: CanvasRenderingContext2D,
   x: number,
   y: number,
-  size: number,
+  w: number,
+  h: number,
   radius: number
 ) {
-  const r = Math.min(radius, size / 2);
+  const r = Math.min(radius, w / 2, h / 2);
   ctx.beginPath();
   if (typeof ctx.roundRect === 'function') {
-    ctx.roundRect(x, y, size, size, r);
+    ctx.roundRect(x, y, w, h, r);
   } else {
     ctx.moveTo(x + r, y);
-    ctx.lineTo(x + size - r, y);
-    ctx.quadraticCurveTo(x + size, y, x + size, y + r);
-    ctx.lineTo(x + size, y + size - r);
-    ctx.quadraticCurveTo(x + size, y + size, x + size - r, y + size);
-    ctx.lineTo(x + r, y + size);
-    ctx.quadraticCurveTo(x, y + size, x, y + size - r);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
     ctx.lineTo(x, y + r);
     ctx.quadraticCurveTo(x, y, x + r, y);
     ctx.closePath();
@@ -77,6 +137,60 @@ function initPixelTrail() {
   if (!ctx) return;
 
   const cells = new Map<string, PixelCell>();
+  const navEl = document.querySelector<HTMLElement>('header.nav');
+
+  // Collect all cards, buttons, chips, pills, badges, and any other UI element with a visible background.
+  const excludedSet = new Set<HTMLElement>();
+  const excludedItems: Array<{ el: HTMLElement; radius: number }> = [];
+
+  const isInsideExcluded = (el: Element | null): boolean => {
+    let cur = el;
+    while (cur) {
+      if (excludedSet.has(cur as HTMLElement)) return true;
+      cur = cur.parentElement;
+    }
+    return false;
+  };
+
+  const registerExcluded = (el: HTMLElement) => {
+    if (excludedSet.has(el) || isInsideExcluded(el.parentElement)) return;
+    const style = window.getComputedStyle(el);
+    const radius = parseFloat(style.borderTopLeftRadius) || 0;
+    excludedSet.add(el);
+    excludedItems.push({ el, radius });
+  };
+
+  document
+    .querySelectorAll<HTMLElement>(EXCLUDED_SELECTOR)
+    .forEach(registerExcluded);
+
+  const vw = window.innerWidth;
+  document.querySelectorAll<HTMLElement>('body *').forEach((el) => {
+    if (
+      LAYOUT_TAGS.has(el.tagName) ||
+      el.classList.contains('wrap') ||
+      el.classList.contains('skip') ||
+      el.classList.contains('scroll-progress') ||
+      el.getAttribute('aria-hidden') === 'true' ||
+      isInsideExcluded(el)
+    ) {
+      return;
+    }
+    const style = window.getComputedStyle(el);
+    if (!hasVisibleBackground(style)) return;
+    const rect = el.getBoundingClientRect();
+    // Skip full-bleed decorative/backdrop wrappers.
+    if (rect.width <= 0 || rect.height <= 0 || rect.width >= vw * 0.95) return;
+    registerExcluded(el);
+  });
+
+  const textEls = Array.from(document.querySelectorAll<HTMLElement>(TEXT_SELECTOR)).filter(
+    (el) =>
+      !isInsideExcluded(el) &&
+      !el.classList.contains('skip') &&
+      el.getAttribute('aria-hidden') !== 'true' &&
+      (el.textContent?.trim().length ?? 0) > 0
+  );
   let width = 0;
   let height = 0;
   let dpr = 1;
@@ -84,6 +198,8 @@ function initPixelTrail() {
   let lastTime = 0;
   let prevX: number | null = null;
   let prevY: number | null = null;
+  let currentBrightness = 1;
+  let targetBrightness = 1;
 
   const drawSize = PIXEL_SIZE - PIXEL_GAP;
 
@@ -198,6 +314,10 @@ function initPixelTrail() {
     const dt = Math.min(now - lastTime, 64);
     lastTime = now;
 
+    // Smoothly approach target brightness so dimming near text feels gradual.
+    const lerp = 1 - Math.exp(-dt * 0.018);
+    currentBrightness += (targetBrightness - currentBrightness) * lerp;
+
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = CHUNK_COLOR;
 
@@ -209,17 +329,57 @@ function initPixelTrail() {
       }
 
       const progress = cell.life / cell.maxLife;
-      const alpha = progress * progress * cell.peakAlpha;
+      const alpha = progress * progress * cell.peakAlpha * currentBrightness;
       if (alpha <= 0.004) continue;
 
       ctx.globalAlpha = alpha;
-      drawRoundedChunk(
+      drawRoundedRect(
         ctx,
         cell.col * PIXEL_SIZE,
         cell.row * PIXEL_SIZE,
         drawSize,
+        drawSize,
         CORNER_RADIUS
       );
+    }
+
+    // Punch out visible cards, buttons, chips, and backgrounded UI surfaces so
+    // neither the trail nor its halo ever overlaps them.
+    if (cells.size > 0 && (excludedItems.length > 0 || navEl)) {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#000';
+
+      for (const { el, radius } of excludedItems) {
+        const rect = el.getBoundingClientRect();
+        if (
+          rect.width <= 0 ||
+          rect.height <= 0 ||
+          rect.bottom <= 0 ||
+          rect.top >= height ||
+          rect.right <= 0 ||
+          rect.left >= width
+        ) {
+          continue;
+        }
+        drawRoundedRect(
+          ctx,
+          rect.left,
+          rect.top,
+          rect.width,
+          rect.height,
+          radius
+        );
+      }
+
+      if (navEl && navEl.classList.contains('is-scrolled')) {
+        const rect = navEl.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          ctx.fillRect(rect.left, rect.top, rect.width, rect.height);
+        }
+      }
+
+      ctx.globalCompositeOperation = 'source-over';
     }
 
     ctx.globalAlpha = 1;
@@ -231,9 +391,71 @@ function initPixelTrail() {
     }
   };
 
+  const isOverExcluded = (target: EventTarget | null) => {
+    if (!(target instanceof Element)) return false;
+    if (navEl && navEl.classList.contains('is-scrolled') && navEl.contains(target)) {
+      return true;
+    }
+    return isInsideExcluded(target);
+  };
+
+  const getMinTextDistance = (x: number, y: number): number => {
+    let minDist = TEXT_PROXIMITY_PX;
+    for (const el of textEls) {
+      const rect = el.getBoundingClientRect();
+      if (
+        rect.width <= 0 ||
+        rect.height <= 0 ||
+        rect.bottom < -TEXT_PROXIMITY_PX ||
+        rect.top > height + TEXT_PROXIMITY_PX
+      ) {
+        continue;
+      }
+      const dx = Math.max(rect.left - x, 0, x - rect.right);
+      const dy = Math.max(rect.top - y, 0, y - rect.bottom);
+      const dist = Math.hypot(dx, dy);
+      if (dist < minDist) {
+        minDist = dist;
+        if (minDist === 0) break;
+      }
+    }
+    return minDist;
+  };
+
+  const hasActiveTextSelection = () => {
+    const sel = window.getSelection();
+    return Boolean(sel && !sel.isCollapsed && sel.toString().trim().length > 0);
+  };
+
+  const updateTextBrightness = (x: number, y: number, primaryButtonDown: boolean) => {
+    const dist = getMinTextDistance(x, y);
+    if (dist >= TEXT_PROXIMITY_PX && !hasActiveTextSelection()) {
+      targetBrightness = 1;
+      return dist;
+    }
+
+    const t = Math.min(dist / TEXT_PROXIMITY_PX, 1);
+    const proximityBrightness =
+      TEXT_MIN_BRIGHTNESS + (1 - TEXT_MIN_BRIGHTNESS) * (t * t);
+
+    if ((primaryButtonDown && dist < TEXT_PROXIMITY_PX) || hasActiveTextSelection()) {
+      targetBrightness = Math.min(proximityBrightness, SELECTION_BRIGHTNESS);
+    } else {
+      targetBrightness = proximityBrightness;
+    }
+
+    return dist;
+  };
+
   const onPointerMove = (e: PointerEvent) => {
+    if (isOverExcluded(e.target)) {
+      resetPointer();
+      return;
+    }
+
     const x = e.clientX;
     const y = e.clientY;
+    updateTextBrightness(x, y, (e.buttons & 1) !== 0);
 
     if (prevX !== null && prevY !== null) {
       const dx = x - prevX;
@@ -267,6 +489,12 @@ function initPixelTrail() {
   };
 
   const onPointerDown = (e: PointerEvent) => {
+    if (isOverExcluded(e.target)) return;
+
+    const dist = updateTextBrightness(e.clientX, e.clientY, true);
+    // Avoid flashing a bright burst directly over text when clicking or starting a selection.
+    if (dist === 0) return;
+
     const col = Math.floor(e.clientX / PIXEL_SIZE);
     const row = Math.floor(e.clientY / PIXEL_SIZE);
 
