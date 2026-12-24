@@ -14,7 +14,6 @@ const links = nav.links.map((l) => ({ href: `${p}${l.hash}`, label: l.label }));
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="wordmark" href="/" aria-label={nav.wordmarkAriaLabel}>
-      <span class="jp-mark" aria-hidden="true">JP</span>
       <!-- "JP" by default; each initial unrolls into its word (J→Jay, P→Padsala) once .show-name is on. -->
       <span class="wm" aria-hidden="true"
         >{nav.wordmarkParts.firstInitial}<span class="unroll"><span>{nav.wordmarkParts.firstRest}</span></span><span class="unroll gap"><span>&nbsp;</span></span
@@ -107,21 +106,6 @@ const links = nav.links.map((l) => ({ href: `${p}${l.hash}`, label: l.label }));
     color: var(--text-primary);
     margin-right: auto;
     white-space: nowrap;
-  }
-
-  .jp-mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    border-radius: var(--r-btn);
-    background: var(--accent-blue);
-    color: var(--text-primary);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    flex: none;
   }
 
   /* Left-to-right reveal: each tail sits in a one-column grid whose track grows from 0fr to 1fr,
