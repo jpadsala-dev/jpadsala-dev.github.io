@@ -1,6 +1,6 @@
 ---
 interface Props {
-  name: 'check' | 'arrow-right' | 'arrow-up-right' | 'download' | 'mail';
+  name: 'check' | 'arrow-right' | 'arrow-up-right' | 'download' | 'mail' | 'copy';
   size?: number;
   label?: string;
 }
@@ -24,4 +24,5 @@ const a11y = label ? { role: 'img' as const, 'aria-label': label } : { 'aria-hid
   {name === 'arrow-up-right' && <path d="M7 17L17 7M8 7h9v9" />}
   {name === 'download' && <path d="M12 4v11m-5-5l5 5 5-5M5 20h14" />}
   {name === 'mail' && <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 6.5l8.5 6.5 8.5-6.5" /></>}
+  {name === 'copy' && <><rect x="8" y="8" width="12" height="12" rx="1.5" /><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8" /></>}
 </svg>
