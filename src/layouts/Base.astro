@@ -14,12 +14,13 @@ const {
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og-image.png', Astro.site);
 
-// Cloudflare Web Analytics site token (Cloudflare dashboard → Web Analytics →
-// your site → "Manage site" → the token in the JS snippet). Empty = disabled.
-// It is public by design: it ships in every visitor's page source.
-const cfBeaconToken = '';
+// Umami Cloud website ID (Umami dashboard → Settings → Websites → Edit → Tracking code).
+// Empty = disabled. It is public by design: it ships in every visitor's page source.
+const umamiWebsiteId: string = 'cda07ac6-e35a-4ca7-8568-19bdca1a4a49';
+// Hostname only — Umami matches this against window.location.hostname.
+const umamiDomain = 'jpadsala-dev.github.io';
 // Only count real visits on the deployed site, not local `npm run dev` sessions.
-const loadAnalytics = import.meta.env.PROD && cfBeaconToken !== '';
+const loadAnalytics = import.meta.env.PROD && umamiWebsiteId !== '';
 ---
 
 <!doctype html>
@@ -31,6 +32,7 @@ const loadAnalytics = import.meta.env.PROD && cfBeaconToken !== '';
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="describedby" href="/llms.txt" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -53,8 +55,9 @@ const loadAnalytics = import.meta.env.PROD && cfBeaconToken !== '';
       <script
         is:inline
         defer
-        src="https://static.cloudflareinsights.com/beacon.min.js"
-        data-cf-beacon={JSON.stringify({ token: cfBeaconToken })}
+        src="https://cloud.umami.is/script.js"
+        data-website-id={umamiWebsiteId}
+        data-domains={umamiDomain}
       ></script>
     )}
   </head>
