@@ -311,7 +311,7 @@ export const contactSection = {
   lead: `Whether it's a role or a project, email is the fastest way to reach me. I'm based in ${profile.location}.`,
   rolePath: {
     title: 'Hiring for a role?',
-    body: 'My resume has the full history: teams, stack and release record.',
+    body: 'My resume has the full history: teams, stack and release record. Or ask ChatGPT or Claude to compare it with the job description.',
     resumeCta: {
       label: 'View resume',
       href: profile.resume,
