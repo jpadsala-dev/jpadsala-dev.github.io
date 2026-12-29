@@ -48,6 +48,10 @@ export const hero = {
       label: 'View resume',
       href: profile.resume,
     },
+    askAi: {
+      label: 'Ask AI',
+      href: '#ask-ai',
+    },
   },
   card: {
     ariaLabel: 'At a glance',

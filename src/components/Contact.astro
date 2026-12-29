@@ -1,9 +1,7 @@
 ---
 import Icon from './Icon.astro';
-import { askAiLinks, askAiSection } from '../data/askAi';
+import { askAiSection } from '../data/askAi';
 import { contactSection } from '../data/profile';
-
-const askAi = askAiLinks(Astro.site);
 ---
 
 <section id="contact" class="section contact" aria-labelledby="contact-title">
@@ -64,35 +62,6 @@ const askAi = askAiLinks(Astro.site);
         </div>
       </article>
     </div>
-
-    <aside
-      id={askAiSection.id}
-      class="ask-ai"
-      aria-labelledby="ask-ai-title"
-      data-spotlight
-      data-reveal
-    >
-      <span class="path-tag">{askAiSection.tag}</span>
-      <h3 id="ask-ai-title" class="title">{askAiSection.title}</h3>
-      <p class="muted">{askAiSection.lead}</p>
-      <div class="path-actions">
-        <a class="btn btn-secondary" href={askAi.chatgpt} target="_blank" rel="noopener">
-          {askAiSection.chatgptCta} <Icon name="arrow-up-right" size={16} />
-        </a>
-        <a class="btn btn-secondary" href={askAi.claude} target="_blank" rel="noopener">
-          {askAiSection.claudeCta} <Icon name="arrow-up-right" size={16} />
-        </a>
-        <button class="btn btn-secondary" type="button" data-copy-prompt>
-          <Icon name="copy" size={16} /> {askAiSection.copyCta}
-        </button>
-      </div>
-      <p class="ask-ai-hint">{askAiSection.hint}</p>
-      <p class="ask-ai-status" data-copy-status hidden></p>
-      <details class="ask-ai-prompt">
-        <summary>{askAiSection.promptSummary}</summary>
-        <pre id="ask-ai-prompt" tabindex="0" aria-label={askAiSection.promptAriaLabel}>{askAi.prompt}</pre>
-      </details>
-    </aside>
 
     <p class="direct" data-reveal>
       {contactSection.direct.prefix}<a href={contactSection.direct.href}>{contactSection.direct.email}</a>
@@ -192,71 +161,6 @@ const askAi = askAiLinks(Astro.site);
     padding-top: 20px;
   }
 
-  .ask-ai {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 20px;
-    scroll-margin-top: calc(var(--nav-h) + 16px);
-    padding: clamp(26px, 3.2vw, 38px);
-    border-radius: var(--r-card);
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-  }
-  .ask-ai > * {
-    position: relative;
-    z-index: 2;
-  }
-  .ask-ai h3 {
-    margin: 4px 0 0;
-    font-size: clamp(24px, 2.5vw, 32px);
-  }
-  .ask-ai > p.muted {
-    margin: 0;
-    font-size: 16px;
-    line-height: 1.55;
-    max-width: 68ch;
-  }
-  .ask-ai .path-actions {
-    margin-top: 8px;
-    padding-top: 8px;
-  }
-  .ask-ai-hint,
-  .ask-ai-status {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 13px;
-    line-height: 1.5;
-    color: var(--text-tertiary);
-  }
-  .ask-ai-status {
-    color: var(--text-secondary);
-  }
-  .ask-ai-prompt {
-    margin-top: 4px;
-  }
-  .ask-ai-prompt summary {
-    cursor: pointer;
-    width: fit-content;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text-primary);
-  }
-  .ask-ai-prompt pre {
-    margin: 14px 0 0;
-    padding: 16px 18px;
-    overflow: auto;
-    max-height: 280px;
-    border-radius: var(--r-chip);
-    background: var(--bg-elevated);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-secondary);
-    font-family: var(--font-mono);
-    font-size: 13px;
-    line-height: 1.55;
-    white-space: pre-wrap;
-  }
-
   .direct {
     margin: 28px 0 0;
     font-family: var(--font-mono);
@@ -288,28 +192,3 @@ const askAi = askAiLinks(Astro.site);
     }
   }
 </style>
-
-<script>
-  import { askAiSection } from '../data/askAi';
-
-  const button = document.querySelector<HTMLButtonElement>('[data-copy-prompt]');
-  const status = document.querySelector<HTMLElement>('[data-copy-status]');
-  const promptEl = document.getElementById('ask-ai-prompt');
-  const details = document.querySelector<HTMLDetailsElement>('.ask-ai-prompt');
-
-  button?.addEventListener('click', async () => {
-    const text = promptEl?.textContent ?? '';
-    if (!status) return;
-
-    try {
-      await navigator.clipboard.writeText(text);
-      status.hidden = false;
-      status.textContent = askAiSection.copied;
-    } catch {
-      status.hidden = false;
-      status.textContent = askAiSection.copyFailed;
-      if (details) details.open = true;
-      promptEl?.focus();
-    }
-  });
-</script>

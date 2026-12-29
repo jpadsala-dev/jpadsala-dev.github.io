@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import AskAI from '../components/AskAI.astro';
+import { askAiPage } from '../data/askAi';
+---
+
+<Base title={askAiPage.pageTitle} description={askAiPage.pageDescription}>
+  <Nav home={false} />
+  <main id="main">
+    <AskAI standalone />
+  </main>
+  <Footer />
+</Base>
