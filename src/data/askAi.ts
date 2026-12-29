@@ -67,7 +67,17 @@ export function askAiLinks(site?: URL) {
   };
 }
 
-/** Copy rendered in Contact.astro. */
+/** Short proposal URL. GitHub Pages serves this as /ask/. */
+export const askAiPage = {
+  path: '/ask/',
+  aliasPath: '/fit/',
+  pageTitle: `Ask AI if ${profile.name} is a fit`,
+  pageDescription: `Open ChatGPT or Claude with a prompt that reads ${profile.name}'s portfolio and resume, then paste the job description for a fit assessment.`,
+  portfolioCta: 'View the full portfolio',
+  portfolioHref: '/',
+};
+
+/** Copy rendered in AskAI.astro. */
 export const askAiSection = {
   id: 'ask-ai',
   tag: 'Hiring',

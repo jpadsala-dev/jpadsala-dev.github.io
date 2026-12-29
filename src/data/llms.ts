@@ -2,7 +2,7 @@
 // so hiring prompts and the public pages cannot drift.
 
 import { clientWork, otherClientWork } from './clientWork';
-import { absoluteUrl, siteOrigin } from './askAi';
+import { absoluteUrl, askAiPage, siteOrigin } from './askAi';
 import {
   education,
   experience,
@@ -115,6 +115,7 @@ ${serviceLines}
 ## Pages
 
 ${link('Portfolio home', '/', 'Overview, services, experience, stack and contact', site)}
+${link('Ask AI fit check', askAiPage.path, 'Short link for hiring managers to open ChatGPT or Claude with a fit-check prompt', site)}
 ${link('Company and client work', '/client-work/', 'Case studies of production apps built for employers and their clients', site)}
 ${link('Resume PDF', profile.resume, 'Full employment history, teams, stack and release record', site)}
 ${link('llms.txt', '/llms.txt', 'This machine-readable profile', site)}
